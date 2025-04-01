@@ -15,32 +15,45 @@
 <body>
 
 
-	<ol class="breadcrumb">
-		<li><a href="PaginaDistribuidos.html">Catálogo</a></li>
-		<li><a href="PaginaProducto.html">Producto</a></li>
-	</ol>
-
-
 	<div class="container">
-		<div class="row py-3">
-            <div class="col-md-6">
-                <h1>Nombre del producto</h1>
 
-                <div class="row py-3">
-                    <div class="col-md-6">Descripción del producto</div>
-                    <div class="col-md-3"></div>
-                </div>
+        <ol class="breadcrumb"> <!-- Las migas de pan no funcionan por algun motivo?-->
+            <li><a href="PaginaDistribuidos.html">Catálogo</a></li>
+            <li><a href="PaginaProducto.html">Producto</a></li>
+        </ol>
+            <a href="#">Modificar</a>
 
-                <div class="row py-3">
-                    <div class="col-md-3">Precio</div>
-                    <div class="col-md-3"><a href="PaginaDistribuidos.html" class="btn btn-primary" role="button">Comprar</a></a></div>
-                    <div class="col-md-3"></div>
-                </div>
-            </div>
+		    <div class="row py-3">
+                <div class="col-md-6">
 
-			<div class="col-md-3"><img src="../static/assets/Placeholder.png" alt="img_producto">
-			</div>
-		</div>
+                    <h1>Nombre del producto</h1>
+
+                    <div class="row py-3">
+                        <div class="col-md-3">
+                            <p>Tipo:"#"</p>
+                        </div>
+                        <div class="col-md-3">
+                            <p>Disponible:"#"</p>
+                        </div>
+                    </div>
+
+                    <div class="row py-3"> <!-- quitar el style de aqui cuando el CSS esté listo-->
+                        <div class="col-md-6 border" style="height: 8rem;">
+ 
+                            <p>Descripción del producto</p>
+
+                        </div>
+                    </div>
+
+                        <div class="row py-3">
+                            <div class="col-md-3">Precio</div>
+                            <div class="col-md-3"><a href="PaginaDistribuidos.html" class="btn btn-primary btn-sm" role="button">Comprar</a></a></div>
+                        </div>
+                    </div>
+
+			    <div class="col-md-3"><img src="../static/assets/Placeholder.png" alt="img_producto">
+			    </div>
+		    </div>
 		
 	</div>
 
