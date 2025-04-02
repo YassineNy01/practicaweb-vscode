@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>Añadir producto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="container mt-4">
+    <ol class="breadcrumb"> <!-- Las migas de pan no funcionan por algun motivo?-->
+        <li><a href="PaginaDistribuidos.html">Catálogo</a></li>
+        <li><a href="PaginaProducto.html">Producto</a></li>
+        <li><a href="PaginaEdit.html">Modificar</a></li>
+    </ol>
+    <h2>Modificar producto</h2>
+
+<form action="procesar_producto.php" method="POST">
+    <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre del artículo:</label>
+        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Introduce nombre" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="precio" class="form-label">Precio del artículo:</label>
+        <div class="input-group">
+            <input type="number" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
+            <select id="moneda" name="moneda" class="form-select">
+                <option value="EUR">€</option>
+                <option value="USD">$</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="tipo" class="form-label">Tipo de artículo:</label>
+        <select id="tipo" name="tipo" class="form-select">
+            <option value="Camiseta">Camiseta</option>
+            <option value="Camisa">Camisa</option>
+            <option value="Pantalón">Pantalón</option>
+            <option value="Ropa interior">Ropa interior</option>
+            <option value="Sombrero/Gorro">Sombrero/Gorro</option>
+            <option value="Guantes">Guantes</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="imagen" class="form-label">Imagen (URL):</label>
+        <input type="url" class="form-control" id="imagen" name="imagen" placeholder="Introduce URL de la imagen">
+    </div>
+
+    <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción:</label>
+        <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Descripción del artículo"></textarea>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="stock" name="stock">
+        <label for="stock" class="form-check-label">Se encuentra disponible en stock</label>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="PaginaProducto.html" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <button type="submit" class="btn btn-danger">Eliminar producto</button>
+    </div>
+
+
+
+</form>
+
+</body>
+</html>
+
