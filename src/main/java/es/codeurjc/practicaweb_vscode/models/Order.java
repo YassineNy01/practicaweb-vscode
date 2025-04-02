@@ -1,4 +1,4 @@
-package es.codeurjc.practicaweb_vscode.controllers;
+package es.codeurjc.practicaweb_vscode.models;
 
 public class Order {
     private Long id;
