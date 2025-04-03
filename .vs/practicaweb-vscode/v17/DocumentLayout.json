@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaCarrito.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaCarrito.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaDistribuidos.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaDistribuidos.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaProducto.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaProducto.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -13,14 +21,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaComprar.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaComprar.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaDistribuidos.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaDistribuidos.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaCarrito.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\main\\resources\\templates\\PaginaCarrito.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaAdd.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -54,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
@@ -66,18 +66,17 @@
               "RelativeToolTip": "src\\main\\resources\\templates\\error.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2025-04-03T16:19:55.091Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-03T16:19:55.091Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 0,
               "Title": "PaginaCarrito.html",
               "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaCarrito.html",
               "RelativeDocumentMoniker": "src\\main\\resources\\templates\\PaginaCarrito.html",
               "ToolTip": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaCarrito.html",
               "RelativeToolTip": "src\\main\\resources\\templates\\PaginaCarrito.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAABKAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA4AAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2025-04-02T19:45:14.093Z",
               "EditorCaption": ""
@@ -96,7 +95,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "PaginaComprar.html",
               "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaComprar.html",
               "RelativeDocumentMoniker": "src\\main\\resources\\templates\\PaginaComprar.html",
@@ -104,8 +103,7 @@
               "RelativeToolTip": "src\\main\\resources\\templates\\PaginaComprar.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA+AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2025-04-02T19:25:24.732Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T19:25:24.732Z"
             },
             {
               "$type": "Document",
@@ -117,12 +115,11 @@
               "RelativeToolTip": "src\\main\\resources\\templates\\style.css",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2025-04-02T17:45:29.587Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T17:45:29.587Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "PaginaEdit.html",
               "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaEdit.html",
               "RelativeDocumentMoniker": "src\\main\\resources\\templates\\PaginaEdit.html",
@@ -130,8 +127,7 @@
               "RelativeToolTip": "src\\main\\resources\\templates\\PaginaEdit.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2025-04-02T16:59:01.644Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-02T16:59:01.644Z"
             },
             {
               "$type": "Document",
@@ -143,8 +139,7 @@
               "RelativeToolTip": "src\\main\\resources\\templates\\PaginaAdd.html",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABYAAABPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2025-04-01T18:12:36.115Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-04-01T18:12:36.115Z"
             },
             {
               "$type": "Document",
@@ -160,7 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "PaginaProducto.html",
               "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaProducto.html",
               "RelativeDocumentMoniker": "src\\main\\resources\\templates\\PaginaProducto.html",
@@ -173,13 +168,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 1,
               "Title": "PaginaDistribuidos.html",
               "DocumentMoniker": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaDistribuidos.html",
               "RelativeDocumentMoniker": "src\\main\\resources\\templates\\PaginaDistribuidos.html",
               "ToolTip": "C:\\Users\\Usuario\\Documents\\GitHub\\practicaweb-vscode\\src\\main\\resources\\templates\\PaginaDistribuidos.html",
               "RelativeToolTip": "src\\main\\resources\\templates\\PaginaDistribuidos.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAABMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2025-04-01T08:16:09.035Z",
               "EditorCaption": ""
