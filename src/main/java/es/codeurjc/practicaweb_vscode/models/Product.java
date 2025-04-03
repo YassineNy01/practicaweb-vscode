@@ -64,4 +64,4 @@ public class Product {
         this.inStock = inStock;
     }
 
-
+}
