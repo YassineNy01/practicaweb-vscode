@@ -12,7 +12,7 @@ body {
 }
 
 h1, h2 {
-    color: #343a40;
+    color: #155724;
 }
 
 p {
@@ -37,7 +37,7 @@ p {
 }
 
 .btn-primary {
-    background-color: #007bff;
+    background-color: #28a745;
     border: none;
     padding: 10px 20px;
     font-size: 16px;
@@ -46,7 +46,7 @@ p {
 }
 
 .btn-primary:hover {
-    background-color: #0056b3;
+    background-color: #1e7e34;
 }
 
 .text-center {
