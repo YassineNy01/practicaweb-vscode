@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\.mvn",
+    "\\src",
+    "\\src\\main",
+    "\\src\\main\\java",
+    "\\src\\main\\java\\es",
+    "\\src\\main\\java\\es\\codeurjc",
+    "\\src\\main\\java\\es\\codeurjc\\practicaweb_vscode",
+    "\\src\\main\\resources",
+    "\\src\\main\\resources\\templates"
+  ],
+  "SelectedNode": "\\src\\main\\resources\\templates\\PaginaComprar.html",
+  "PreviewInSolutionExplorer": false
+}
