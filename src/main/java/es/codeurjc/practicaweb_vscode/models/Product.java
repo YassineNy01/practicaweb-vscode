@@ -2,6 +2,7 @@ package es.codeurjc.practicaweb_vscode.models;
 
 
 
+
 public class Product {
     private Long id;
     private String name;
@@ -62,4 +63,5 @@ public class Product {
     public void setInStock(Boolean inStock) {
         this.inStock = inStock;
     }
-}
+
+

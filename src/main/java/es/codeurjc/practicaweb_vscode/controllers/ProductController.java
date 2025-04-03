@@ -3,86 +3,58 @@ package es.codeurjc.practicaweb_vscode.controllers;
 import es.codeurjc.practicaweb_vscode.models.Product;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @RestController
 @RequestMapping("/products")
 public class ProductController {
+    private Map<Long, Product> products = new HashMap<>();
+    private long nextId = 1;
 
-    // Simulated in-memory database
-    private static List<Product> productList = new ArrayList<>();
-    private static Long currentId = 1L;
+    @GetMapping
+    public Collection<Product> getAllProducts() {
+        return products.values();
+    }
 
-    // CREATE - POST /products
+    @GetMapping("/{id}")
+    public Product getProduct(@PathVariable Long id) {
+        return products.get(id);
+    }
+
     @PostMapping
-    public Product createProduct(@RequestBody Product product) {
-        product.setId(currentId++);
-        productList.add(product);
+    public Product addProduct(@RequestBody Product product) {
+        product.setId(nextId++);
+        products.put(product.getId(), product);
         return product;
     }
 
-    // READ - GET /products
-    @GetMapping
-    public List<Product> getAllProducts() {
-        return productList;
-    }
-
-    // READ - GET /products/{id}
-    @GetMapping("/{id}")
-    public Product getProductById(@PathVariable Long id) {
-        return productList.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
-                .orElse(null);
-    }
-
-    // UPDATE (full) - PUT /products/{id}
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product updated) {
-        for (Product p : productList) {
-            if (p.getId().equals(id)) {
-                p.setName(updated.getName());
-                p.setPrice(updated.getPrice());
-                p.setDescription(updated.getDescription());
-                p.setInStock(updated.getInStock());
-                return p;
-            }
-        }
-        return null;
+    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+        product.setId(id);
+        products.put(id, product);
+        return product;
     }
 
-    // UPDATE (partial) - PATCH /products/{id}
     @PatchMapping("/{id}")
-    public Product patchProduct(@PathVariable Long id, @RequestBody Product partialUpdate) {
-        for (Product p : productList) {
-            if (p.getId().equals(id)) {
-                if (partialUpdate.getName() != null) {
-                    p.setName(partialUpdate.getName());
+    public Product patchProduct(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
+        Product product = products.get(id);
+        if (product != null) {
+            updates.forEach((key, value) -> {
+                switch (key) {
+                    case "name":
+                        product.setName((String) value);
+                        break;
+                    case "price":
+                        product.setPrice((double) value);
+                        break;
                 }
-                if (partialUpdate.getPrice() != null) {
-                    p.setPrice(partialUpdate.getPrice());
-                }
-                if (partialUpdate.getDescription() != null) {
-                    p.setDescription(partialUpdate.getDescription());
-                }
-                if (partialUpdate.getInStock() != null) {
-                    p.setInStock(partialUpdate.getInStock());
-                }
-                return p;
-            }
+            });
         }
-        return null;
+        return product;
     }
 
-    // DELETE - DELETE /products/{id}
     @DeleteMapping("/{id}")
-    public String deleteProduct(@PathVariable Long id) {
-        boolean removed = productList.removeIf(p -> p.getId().equals(id));
-        if (removed) {
-            return "Product with ID " + id + " was removed.";
-        } else {
-            return "Product with ID " + id + " not found.";
-        }
+    public void deleteProduct(@PathVariable Long id) {
+        products.remove(id);
     }
 }
