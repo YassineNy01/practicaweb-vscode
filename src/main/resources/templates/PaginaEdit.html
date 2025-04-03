@@ -9,11 +9,13 @@
 </head>
 
 <body class="container mt-4">
-    <ol class="breadcrumb"> <!-- Las migas de pan no funcionan por algun motivo?-->
-        <li><a href="PaginaDistribuidos.html">Catálogo</a></li>
-        <li><a href="PaginaProducto.html">Producto</a></li>
-        <li><a href="PaginaEdit.html">Modificar</a></li>
-    </ol>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
+            <li class="breadcrumb-item"><a href="PaginaProducto.html">Producto</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Modificar</li>
+        </ol>
+    </nav>
     <h2>Modificar producto</h2>
 
 <form action="procesar_producto.php" method="POST">

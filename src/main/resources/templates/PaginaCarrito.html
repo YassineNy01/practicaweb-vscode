@@ -8,22 +8,32 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="container mt-4">
-<h2>Carrito de Compras</h2>
-<div id="cart-items">
-    <p class="text-muted">No hay productos en el carrito.</p>
-</div>
-<div class="mt-3">
-    <button id="checkout-button" class="btn btn-primary">Realizar compra</button>
-    <button id="clear-cart-button" class="btn btn-secondary">Vaciar carrito</button>
-</div>
-<script>
-    document.getElementById('checkout-button').addEventListener('click', function() {
-        alert('Procediendo a la compra');
-    });
-    document.getElementById('clear-cart-button').addEventListener('click', function() {
-        alert('Carrito vaciado');
-        document.getElementById('cart-items').innerHTML = '<p class="text-muted">No hay productos en el carrito.</p>';
-    });
-</script>
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Carrito</li>
+        </ol>
+    </nav>
+
+
+    <h2>Carrito de Compras</h2>
+
+    <div id="cart-items">
+        <p class="text-muted">No hay productos en el carrito.</p>
+    </div>
+    <div class="mt-3">
+        <button id="checkout-button" class="btn btn-primary">Realizar compra</button>
+        <button id="clear-cart-button" class="btn btn-secondary">Vaciar carrito</button>
+    </div>
+    <script>
+        document.getElementById('checkout-button').addEventListener('click', function () {
+            alert('Procediendo a la compra');
+        });
+        document.getElementById('clear-cart-button').addEventListener('click', function () {
+            alert('Carrito vaciado');
+            document.getElementById('cart-items').innerHTML = '<p class="text-muted">No hay productos en el carrito.</p>';
+        });
+    </script>
 </body>
 </html>
