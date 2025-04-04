@@ -16,15 +16,20 @@ public class ProductController {
         return products.values();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{PaginaDistribuidos}")
     public Product getProduct(@PathVariable Long id) {
         return products.get(id);
     }
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
+        // Genera un ID único para el nuevo producto
         product.setId(nextId++);
+
+        // Almacena el producto en el mapa
         products.put(product.getId(), product);
+
+        // Devuelve el producto recién agregado
         return product;
     }
 
