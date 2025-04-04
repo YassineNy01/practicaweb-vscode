@@ -12,10 +12,18 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
+            <li class="breadcrumb-item"><a id="ir-catalogo" href="#">Catálogo</a></li>
             <li class="breadcrumb-item active" aria-current="page">Añadir producto</li>
         </ol>
     </nav>
+    
+    <script>
+        // Selecciona el enlace del breadcrumb "Catálogo" por su ID
+        document.getElementById('ir-catalogo').addEventListener('click', function(event) {
+            event.preventDefault(); // Evita el comportamiento predeterminado del enlace
+            window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
+        });
+    </script>
     <h2>Añadir producto</h2>
 
     <form action="procesar_producto.php" method="POST">
@@ -63,8 +71,34 @@
         </div>
 
         <div class="d-flex gap-2">
-            <a href="PaginaDistribuidos.html" class="btn btn-secondary">Cancelar</a>
-            <button type="submit" class="btn btn-primary">Añadir artículo</button>
+            <a id="cancelar" class="btn btn-secondary">Cancelar</a>
+            <script>
+                    document.getElementById('cancelar').addEventListener('click', function(event) {
+                    event.preventDefault(); // Evita el comportamiento predeterminado del enlace
+                    window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
+                });
+            </script>
+            <button id="añadir-articulo" type="button" class="btn btn-primary">Añadir artículo</button>
+            <script>
+                document.getElementById('añadir-articulo').addEventListener('click', function(event) {
+                    // Obtén los valores de los campos
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const precio = document.getElementById('precio').value.trim();
+                    const tipo = document.getElementById('tipo').value.trim();
+                    const imagen = document.getElementById('imagen').value.trim();
+                    const descripcion = document.getElementById('descripcion').value.trim();
+            
+                    if (!nombre || !precio || !tipo || !imagen || !descripcion) {
+                        alert('Por favor, rellena todos los campos antes de añadir el artículo.');
+                        return;
+                    }
+            
+                    alert('Artículo añadido correctamente.');
+            
+
+                    window.location.href = '/PaginaDistribuidos';
+                });
+            </script>
         </div>
     </form>
 

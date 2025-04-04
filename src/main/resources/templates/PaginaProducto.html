@@ -19,11 +19,24 @@
 
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
+                <li class="breadcrumb-item"><a id="ir-catalogo" href="#">Catálogo</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Producto</li>
             </ol>
         </nav>
-            <a href="PaginaEdit.html">Modificar</a>
+        
+        <script>
+            document.getElementById('ir-catalogo').addEventListener('click', function(event) {
+                event.preventDefault();
+                window.location.href = '/PaginaDistribuidos'; 
+            });
+        </script>
+            <a id="modificar-producto" href="#" class="btn btn-primary btn-sm">Modificar</a>
+            <script>
+                    document.getElementById('modificar-producto').addEventListener('click', function(event) {
+                    event.preventDefault(); 
+                    window.location.href = '/PaginaEdit'; 
+                });
+            </script>
 
 		    <div class="row py-3">
                 <div class="col-md-6">
@@ -49,8 +62,14 @@
 
                         <div class="row py-3">
                             <div class="col-md-3">Precio</div>
-                            <div class="col-md-3"><a href="PaginaDistribuidos.html" class="btn btn-primary btn-sm" role="button">Añadir al carro</a></a></div>
-                        </div>
+                            <div class="col-md-3"><a id="ir-catalogo-desde-carro" href="#" class="btn btn-primary btn-sm">Ir al catálogo</a>
+                                <script>
+                                    document.getElementById('ir-catalogo-desde-carro').addEventListener('click', function(event) {
+                                        event.preventDefault(); 
+                                        window.location.href = '/PaginaDistribuidos'; 
+                                    });
+                                </script>
+                            </div>
                     </div>
 
 			    <div class="col-md-3"><img src="../static/assets/Placeholder.png" alt="img_producto">

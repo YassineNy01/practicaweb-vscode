@@ -23,7 +23,16 @@
 			</ol>
 		</nav>
 
-		<a href="PaginaCarrito.html" class="btn btn-primary" role="button">Carrito</a></a>
+		<a id="ir-carrito" class="btn btn-primary" role="button">Carrito</a></a>
+
+		<script>
+			// Selecciona el enlace del breadcrumb por su ID
+			document.getElementById('ir-carrito').addEventListener('click', function(event) {
+				event.preventDefault(); // Evita el comportamiento predeterminado del enlace
+				window.location.href = '/PaginaCarrito'; // Redirige a la página del carrito
+			});
+		</script>
+		
 
 		<div class="row py-3">
 			<div class=" col- md-8">
@@ -72,7 +81,14 @@
 
 
 
-		<a href="PaginaAdd.html" class="btn btn-primary" role="button">Nuevo producto</a></a>
+		<a id="nuevo-producto" class="btn btn-primary" role="button">Nuevo producto</a>
+		<script>
+			// Selecciona el botón por su ID
+			document.getElementById('nuevo-producto').addEventListener('click', function(event) {
+				event.preventDefault(); 
+				window.location.href = '/PaginaAdd'; 
+			});
+		</script>
 
 </body>
 	

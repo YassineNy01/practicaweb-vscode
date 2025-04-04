@@ -11,10 +11,17 @@
 
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
+            <li class="breadcrumb-item"><a id="ir-catalogo" href="#">Catálogo</a></li>
             <li class="breadcrumb-item active" aria-current="page">Carrito</li>
         </ol>
     </nav>
+    
+    <script>
+        document.getElementById('ir-catalogo').addEventListener('click', function(event) {
+            event.preventDefault(); 
+            window.location.href = '/PaginaDistribuidos'; 
+        });
+    </script>
 
 
     <h2>Carrito de Compras</h2>
@@ -27,12 +34,15 @@
         <button id="clear-cart-button" class="btn btn-secondary">Vaciar carrito</button>
     </div>
     <script>
+        // Botón "Realizar compra"
         document.getElementById('checkout-button').addEventListener('click', function () {
-            alert('Procediendo a la compra');
+            window.location.href = '/PaginaComprar'; // Redirige a la página de compra
         });
+    
+        // Botón "Vaciar carrito"
         document.getElementById('clear-cart-button').addEventListener('click', function () {
-            alert('Carrito vaciado');
-            document.getElementById('cart-items').innerHTML = '<p class="text-muted">No hay productos en el carrito.</p>';
+            alert('Carrito vaciado'); // Muestra un mensaje de confirmación
+            document.getElementById('cart-items').innerHTML = '<p class="text-muted">No hay productos en el carrito.</p>'; // Limpia el contenido del carrito
         });
     </script>
 </body>

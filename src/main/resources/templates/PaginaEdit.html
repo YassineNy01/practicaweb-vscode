@@ -11,11 +11,23 @@
 <body class="container mt-4">
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="PaginaDistribuidos.html">Catálogo</a></li>
-            <li class="breadcrumb-item"><a href="PaginaProducto.html">Producto</a></li>
+            <li class="breadcrumb-item"><a id="ir-catalogo" href="#">Catálogo</a></li>
+            <li class="breadcrumb-item"><a id="ir-producto" href="#">Producto</a></li>
             <li class="breadcrumb-item active" aria-current="page">Modificar</li>
         </ol>
     </nav>
+    
+    <script>
+        document.getElementById('ir-catalogo').addEventListener('click', function(event) {
+            event.preventDefault(); 
+            window.location.href = '/PaginaDistribuidos'; 
+        });
+    
+        document.getElementById('ir-producto').addEventListener('click', function(event) {
+            event.preventDefault(); 
+            window.location.href = '/PaginaProducto'; 
+        });
+    </script>
     <h2>Modificar producto</h2>
 
 <form action="procesar_producto.php" method="POST">
@@ -63,9 +75,42 @@
     </div>
 
     <div class="d-flex gap-2">
-        <a href="PaginaProducto.html" class="btn btn-secondary">Cancelar</a>
+        <a id="cancelar-edicion" href="#" class="btn btn-secondary">Cancelar</a>
+        <script>
+            document.getElementById('cancelar-edicion').addEventListener('click', function(event) {
+                event.preventDefault(); 
+                window.location.href = '/PaginaProducto'; 
+            });
+        </script>
         <button type="submit" class="btn btn-success">Guardar cambios</button>
+        <script>
+            document.querySelector('.btn-success').addEventListener('click', function(event) {
+                const nombre = document.getElementById('nombre').value.trim();
+                const precio = document.getElementById('precio').value.trim();
+                const tipo = document.getElementById('tipo').value.trim();
+                const imagen = document.getElementById('imagen').value.trim();
+                const descripcion = document.getElementById('descripcion').value.trim();
+        
+                if (!nombre || !precio || !tipo || !imagen || !descripcion) {
+                    alert('Por favor, rellena todos los campos antes de guardar los cambios.');
+                    event.preventDefault(); 
+                    return;
+                }
+        
+                alert('Cambios guardados correctamente.');
+            });
+        </script>
         <button type="submit" class="btn btn-danger">Eliminar producto</button>
+        <script>
+            document.querySelector('.btn-danger').addEventListener('click', function(event) {
+                const confirmacion = confirm('¿Estás seguro de que deseas eliminar este producto?');
+                if (!confirmacion) {
+                    event.preventDefault();
+                    return;
+                }
+                alert('Producto eliminado correctamente.');
+            });
+        </script>
     </div>
 
 
