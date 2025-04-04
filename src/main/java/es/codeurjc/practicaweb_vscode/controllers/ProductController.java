@@ -11,19 +11,24 @@ import java.util.*;
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-    private Map<Long, Product> products = new HashMap<>();
-    private long nextId = 1;
+
+    @Autowired
+    private ProductService products;
 
     @GetMapping
+
+
+
+
     public Collection<Product> getAllProducts() {
-        return products.values();
+        return products.findAll();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProduct(@PathVariable Long id) {
 
 
-        product producto = products.get(id);
+        product producto = products.findById(id);
 
         if(producto != null){
             return ResponseEntity.ok(producto);
@@ -35,20 +40,25 @@ public class ProductController {
 
     @PostMapping
     public ResponseEntity<Product> addProduct(@RequestBody Product product) {
-        product.setId(nextId++);
-        products.put(product.getId(), product);
-        return product;
+
+        products.save(product);
+
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(product.getId()).toUri();
+
+        return ResponseEntity.created(location).body(product);
+
     }
-
-
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
 
-        product.setId(id);
-        product productold = products.put(id, product);
+        product productOld = products.findById(id);
+        
+        if(productOld != null){
 
-        if(productold != null){
+            product.setId(id);
+            products.save(product)
+
             return ResponseEntity.ok (product);
         } else {
             return ResponseEntity.notFound().build();
@@ -77,8 +87,11 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
 
-        Product producto = products.remove(id);
+
+        Product producto = products.findById(id);
+
         if (producto != null){
+            products.deleteById(id);
             return ResponseEntity.ok(producto);
         } else {
             return ResponseEntity.notFound().build();
