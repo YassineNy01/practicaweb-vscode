@@ -9,20 +9,20 @@ public class Product {
     private Double price;
     private String description;
     private Boolean inStock;
-    private String imagen;
+    private String image;
 
     // Empty constructor (required for frameworks)
     public Product() {
     }
 
     // Constructor with parameters
-    public Product(Long id, String name, Double price, String description, Boolean inStock, String imagen) {
+    public Product(Long id, String name, Double price, String description, Boolean inStock, String image) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
         this.inStock = inStock;
-        this.imagen = imagen;
+        this.image = image;
     }
 
     // Getters and setters
@@ -66,12 +66,12 @@ public class Product {
         this.inStock = inStock;
     }
 
-    public String getImagen() {
-        return imagen;
+    public String getImage() {
+        return image;
     }
 
-    public void setInStock(String imagen) {
-        this.imagen = imagen;
+    public void setImage(String image) {
+        this.image = image;
     }
 
 
