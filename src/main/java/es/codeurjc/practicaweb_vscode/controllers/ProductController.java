@@ -19,50 +19,49 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import es.codeurjc.practicaweb_vscode.models.Product;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.*;
 
 @RestController
 @RequestMapping("/products")
 @CrossOrigin(origins = "*")
 public class ProductController {
-
-    @Autowired
-    private ProductService products;
+    private Map<Long, Product> products = new HashMap<>();
+    private long nextId = 1;
 
     @GetMapping
     public Collection<Product> getAllProducts() {
-        return products.findAll();
+        return products.values();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Product> getProduct(@PathVariable Long id) {
-        Product producto = products.findById(id);
-        if (producto != null) {
-            return ResponseEntity.ok(producto);
-        } else {
-            return ResponseEntity.notFound().build();
-        }
+    public Product getProduct(@PathVariable Long id) {
+        return products.get(id);
     }
 
     @PostMapping
-    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
-        products.save(product);
-        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(product.getId())
-                .toUri();
-        return ResponseEntity.created(location).body(product);
+    public Product addProduct(@RequestBody Product product) {
+        product.setId(nextId++);
+        products.put(product.getId(), product);
+        return product;
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
-        Product old = products.findById(id);
-        if (old != null) {
+
+        product productOld = products.findById(id);
+        
+        if(productOld != null){
+
             product.setId(id);
-            products.save(product);
-            return ResponseEntity.ok(product);
+            products.save(product)
+
+            return ResponseEntity.ok (product);
         } else {
             return ResponseEntity.notFound().build();
         }
+        
     }
 
     @PatchMapping("/{id}")
@@ -87,12 +86,16 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
+
+
         Product producto = products.findById(id);
-        if (producto != null) {
+
+        if (producto != null){
             products.deleteById(id);
             return ResponseEntity.ok(producto);
         } else {
             return ResponseEntity.notFound().build();
         }
+
     }
 }
