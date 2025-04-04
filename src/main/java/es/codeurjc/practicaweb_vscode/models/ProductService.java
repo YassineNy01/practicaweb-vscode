@@ -1,11 +1,7 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
 import es.codeurjc.practicaweb_vscode.models.Product;
-
-import org.springframework.web.bind.annotation.*;
-
-import org.springframework.http;
-
+import org.springframework.stereotype.Service;
 import java.util.*;
 
 
@@ -17,7 +13,7 @@ public class ProductService {
 
 
 	//Aqui poner las clases que existan por defecto al iniciar la aplicacion
-	public productService(){
+	public void productService(){
 
 
 
@@ -34,11 +30,11 @@ public class ProductService {
 	}
 
 	public void deleteById(long id){
-		this.product.remove(id);
+		this.products.remove(id);
 	}
 
 
-	public Collection<Post> findAll() {
+	public Collection<Product> findAll() {
 		return products.values();
 	}
 
