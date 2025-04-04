@@ -15,3 +15,11 @@ Maven (Gestor de dependencias)
 Postman (Para pruebas de API REST)
 
 HTML, CSS y JavaScript (Interfaz de usuario)
+
+Los postman GET
+
+![Captura](host8080.png)
+
+![Captura](paginacompra.png)
+
+![Captura](paginaCarrito.png)
