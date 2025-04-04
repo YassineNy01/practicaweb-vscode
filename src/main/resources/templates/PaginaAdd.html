@@ -19,7 +19,8 @@
 
     <h2>Añadir producto</h2>
 
-    <form action="procesar_producto.php" method="POST">
+    <form onsubmit="event.preventDefault(); addProduct();" class="container mt-4">
+        <!-- Campos existentes -->
         <div class="mb-3">
             <label for="nombre" class="form-label">Nombre del artículo:</label>
             <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Introduce nombre" required>
@@ -27,47 +28,56 @@
 
         <div class="mb-3">
             <label for="precio" class="form-label">Precio del artículo:</label>
-            <div class="input-group">
-                <input type="number" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
-                <select id="moneda" name="moneda" class="form-select">
-                    <option value="EUR">€</option>
-                    <option value="USD">$</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="mb-3">
-            <label for="tipo" class="form-label">Tipo de artículo:</label>
-            <select id="tipo" name="tipo" class="form-select">
-                <option value="Camiseta">Camiseta</option>
-                <option value="Camisa">Camisa</option>
-                <option value="Pantalón">Pantalón</option>
-                <option value="Ropa interior">Ropa interior</option>
-                <option value="Sombrero/Gorro">Sombrero/Gorro</option>
-                <option value="Guantes">Guantes</option>
-            </select>
-        </div>
-
-        <div class="mb-3">
-            <label for="imagen" class="form-label">Imagen (URL):</label>
-            <input type="url" class="form-control" id="imagen" name="imagen" placeholder="Introduce URL de la imagen">
+            <input type="number" step="0.01" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
         </div>
 
         <div class="mb-3">
             <label for="descripcion" class="form-label">Descripción:</label>
-            <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Descripción del artículo"></textarea>
+            <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Descripción"></textarea>
         </div>
 
+        <div class="mb-3">
+            <label for="imagen" class="form-label">URL de la imagen:</label>
+            <input type="url" class="form-control" id="imagen" name="imagen" placeholder="Introduce la URL de la imagen" required>
+        </div>
+
+        <!-- Otros campos -->
         <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input" id="stock" name="stock">
-            <label for="stock" class="form-check-label">Se encuentra disponible en stock</label>
+            <label for="stock" class="form-check-label">Producto en stock</label>
         </div>
 
+        <!-- Botones -->
         <div class="d-flex gap-2">
-            <a id="cancelar" class="btn btn-secondary">Cancelar</a>
-            <button id="añadir-articulo" type="button" class="btn btn-primary">Añadir artículo</button>
+            <a href="/PaginaDistribuidos" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Añadir producto</button>
         </div>
     </form>
+
+    <script>
+        // Función para añadir un producto al backend
+        async function addProduct() {
+            const name = document.getElementById('nombre').value;
+            const price = parseFloat(document.getElementById('precio').value);
+            const description = document.getElementById('descripcion').value;
+            const image = document.getElementById('imagen').value; // URL de la imagen
+            const inStock = document.getElementById('stock').checked;
+
+            await fetch('/products', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    name, price, description, image, inStock
+                })
+            });
+
+            // Redirigir al catálogo después de agregar
+            window.location.href = "/PaginaDistribuidos";
+        }
+    </script>
+
 
     <script src="/js/scripts.js"></script>
 </body>

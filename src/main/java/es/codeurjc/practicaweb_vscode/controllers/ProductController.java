@@ -71,7 +71,7 @@ public class ProductController {
     public Product patchProduct(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
 
         Product product = products.findById(id);
-
+        
         if (product != null) {
             updates.forEach((key, value) -> {
                 switch (key) {
