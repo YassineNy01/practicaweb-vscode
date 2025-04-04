@@ -1,7 +1,10 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
 import es.codeurjc.practicaweb_vscode.models.Product;
+
 import org.springframework.web.bind.annotation.*;
+
+import org.springframework.http;
 
 import java.util.*;
 
@@ -17,22 +20,40 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public Product getProduct(@PathVariable Long id) {
-        return products.get(id);
+    public ResponseEntity<Product> getProduct(@PathVariable Long id) {
+
+
+        product producto = products.get(id);
+
+        if(producto != null){
+            return ResponseEntity.ok(producto);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+
     }
 
     @PostMapping
-    public Product addProduct(@RequestBody Product product) {
+    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
         product.setId(nextId++);
         products.put(product.getId(), product);
         return product;
     }
 
+
+
     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
+    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
+
         product.setId(id);
-        products.put(id, product);
-        return product;
+        product productold = products.put(id, product);
+
+        if(productold != null){
+            return ResponseEntity.ok (product);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+        
     }
 
     @PatchMapping("/{id}")
@@ -54,7 +75,14 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteProduct(@PathVariable Long id) {
-        products.remove(id);
+    public ResponseEntity<Product> deleteProduct(@PathVariable Long id) {
+
+        Product producto = products.remove(id);
+        if (producto != null){
+            return ResponseEntity.ok(producto);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+
     }
 }

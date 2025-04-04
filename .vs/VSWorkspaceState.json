@@ -1,16 +1,17 @@
 {
   "ExpandedNodes": [
     "",
-    "\\.mvn",
     "\\src",
     "\\src\\main",
     "\\src\\main\\java",
     "\\src\\main\\java\\es",
     "\\src\\main\\java\\es\\codeurjc",
     "\\src\\main\\java\\es\\codeurjc\\practicaweb_vscode",
+    "\\src\\main\\java\\es\\codeurjc\\practicaweb_vscode\\controllers",
+    "\\src\\main\\java\\es\\codeurjc\\practicaweb_vscode\\models",
     "\\src\\main\\resources",
     "\\src\\main\\resources\\templates"
   ],
-  "SelectedNode": "\\src\\main\\resources\\templates\\PaginaCarrito.html",
+  "SelectedNode": "\\src\\main\\java\\es\\codeurjc\\practicaweb_vscode\\controllers\\ProductController.java",
   "PreviewInSolutionExplorer": false
 }
