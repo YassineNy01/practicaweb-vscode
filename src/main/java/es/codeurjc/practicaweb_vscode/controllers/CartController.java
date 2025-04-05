@@ -35,18 +35,20 @@ public class CartController {
         return getActiveCart();
     }
 
-    // Añadir producto al carrito activo (POST /carts/active/products)
     @PostMapping("/active/products")
     public Cart addProductToActiveCart(@RequestBody Product product) {
         Cart cart = getActiveCart();
 
         if (cart != null) {
             cart.addProduct(product); // Añade el producto recibido al carrito
+
+            // Actualiza el cálculo del precio total del carrito
+            cart.getTotalPrice(); // Esto asegura que el totalPrice esté al día si algo falla
         } else {
             throw new RuntimeException("Error: No se pudo encontrar o crear un carrito activo");
         }
 
-        return cart; // Devuelve el carrito actualizado
+        return cart; // Devuelve el carrito actualizado con el precio total
     }
 
     // Eliminar un producto del carrito activo (DELETE /carts/active/products/{productId})
