@@ -16,6 +16,7 @@
         </ol>
     </nav>
 
+    <!-- Botón que lleva a la página del carrito -->
     <a id="ir-carrito" href="/PaginaCarrito" class="btn btn-primary" role="button">Carrito</a>
 
     <h1>Catálogo de Productos</h1>
@@ -23,18 +24,20 @@
         <!-- Aquí se insertarán los productos dinámicamente -->
     </div>
 
+    <!-- Botón que lleva a la página para agregar un nuevo producto -->
     <a href="/PaginaAdd" id="nuevo-producto" class="btn btn-primary" role="button">Nuevo Producto</a>
 </div>
 
 <script>
-    // Función para obtener los productos desde el backend e insertarlos en la página
+    // Función para cargar los productos desde el backend
     async function loadProducts() {
-        const response = await fetch('/products');
+        const response = await fetch('/products'); // Llama al backend para obtener los productos
         const products = await response.json();
 
         const productosDiv = document.getElementById('productos');
         productosDiv.innerHTML = ''; // Limpia los productos actuales
 
+        // Renderiza los productos dinámicamente
         products.forEach(product => {
             const productCard = `
         <div class="col-md-3">
@@ -45,12 +48,32 @@
                     <p class="card-text">${product.description}</p>
                     <p class="card-text">Precio: $${product.price}</p>
                     <p class="card-text">${product.inStock ? 'Disponible' : 'No disponible'}</p>
+                    <button class="btn btn-success" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock})">Añadir al carrito</button>
                 </div>
             </div>
         </div>
     `;
             productosDiv.innerHTML += productCard;
         });
+    }
+
+    // Función para añadir un producto al carrito
+    async function addToCart(id, name, price, description, inStock) {
+        const product = { id, name, price, description, inStock };
+
+        const response = await fetch('/carts/active/products', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(product), // Envía el producto como JSON al backend
+        });
+
+        if (response.ok) {
+            alert('Producto añadido al carrito');
+        } else {
+            alert('Error al añadir el producto al carrito');
+        }
     }
 
     // Cargar los productos al cargar la página

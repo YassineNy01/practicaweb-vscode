@@ -10,9 +10,6 @@ public class Product {
     private String description;
     private Boolean inStock;
 
-    // Empty constructor (required for frameworks)
-    public Product() {
-    }
 
     // Constructor with parameters
     public Product(Long id, String name, Double price, String description, Boolean inStock) {
