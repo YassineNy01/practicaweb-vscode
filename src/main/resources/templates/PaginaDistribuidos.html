@@ -48,13 +48,40 @@
                     <p class="card-text">${product.description}</p>
                     <p class="card-text">Precio: $${product.price}</p>
                     <p class="card-text">${product.inStock ? 'Disponible' : 'No disponible'}</p>
-                    <button class="btn btn-success" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock}, '${product.image}')">Añadir al carrito</button>
+
+                    <!-- Botón para añadir al carrito -->
+                    <button class="btn btn-success mb-2" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock}, '${product.image}')">Añadir al carrito</button>
+
+                    <!-- Botón para eliminar el producto -->
+                    <button class="btn btn-danger" onclick="deleteProduct(${product.id})">Eliminar</button>
                 </div>
             </div>
         </div>
     `;
             productosDiv.innerHTML += productCard;
         });
+    }
+
+    // Función para eliminar un producto por ID
+    async function deleteProduct(productId) {
+        const confirmed = confirm('¿Estás seguro de que deseas eliminar este producto?');
+        if (!confirmed) return;
+
+        try {
+            const response = await fetch(`/products/${productId}`, {
+                method: 'DELETE',
+            });
+
+            if (response.ok) {
+                alert('Producto eliminado correctamente.');
+                loadProducts(); // Recarga los productos después de eliminar
+            } else {
+                alert('Error al eliminar el producto.');
+            }
+        } catch (error) {
+            console.error('Error eliminando el producto:', error);
+            alert('Ocurrió un problema al intentar eliminar el producto.');
+        }
     }
 
     // Función para añadir un producto al carrito
@@ -73,13 +100,13 @@
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(product), // Convertir el producto a JSON
+            body: JSON.stringify(product),
         });
 
         if (response.ok) {
-            alert('Producto añadido al carrito');
+            alert('Producto añadido al carrito.');
         } else {
-            alert('Error al añadir el producto al carrito');
+            alert('Error al añadir el producto al carrito.');
         }
     }
 

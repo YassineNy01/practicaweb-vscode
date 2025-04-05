@@ -65,4 +65,5 @@ public class ProductController {
     public void deleteProduct(@PathVariable Long id) {
         products.remove(id);
     }
+
 }
