@@ -63,18 +63,22 @@
             const image = document.getElementById('imagen').value; // URL de la imagen
             const inStock = document.getElementById('stock').checked;
 
-            await fetch('/products', {
+            const response = await fetch('/products', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    name, price, description, image, inStock
+                    name, price, description, image, inStock // Aseguramos que incluya `image`
                 })
             });
 
             // Redirigir al catálogo después de agregar
-            window.location.href = "/PaginaDistribuidos";
+            if (response.ok) {
+                window.location.href = "/PaginaDistribuidos";
+            } else {
+                alert('Error al añadir el producto');
+            }
         }
     </script>
 

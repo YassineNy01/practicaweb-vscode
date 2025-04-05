@@ -17,14 +17,12 @@ public class CartController {
 
     // Crear un nuevo carrito (si no existe) al obtener el carrito activo
     public Cart getActiveCart() {
-        // Si no hay carrito activo del usuario, creamos uno
         if (currentUserCartId == null) {
             Cart newCart = new Cart(currentCartId++);
             currentUserCartId = newCart.getId();
             cartList.add(newCart);
         }
 
-        // Retorna el carrito activo del usuario
         return cartList.stream()
                 .filter(c -> c.getId().equals(currentUserCartId))
                 .findFirst()

@@ -1,26 +1,27 @@
 package es.codeurjc.practicaweb_vscode.models;
 
-
-
-
 public class Product {
     private Long id;
     private String name;
     private Double price;
     private String description;
     private Boolean inStock;
+    private String image; // Nuevo atributo para la URL de la imagen
 
-
-    // Constructor with parameters
-    public Product(Long id, String name, Double price, String description, Boolean inStock) {
+    // Constructor con parámetros
+    public Product(Long id, String name, Double price, String description, Boolean inStock, String image) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
         this.inStock = inStock;
+        this.image = image; // Asignar el valor del nuevo campo
     }
 
-    // Getters and setters
+    // Constructor vacío
+    public Product() {}
+
+    // Getters y setters
     public Long getId() {
         return id;
     }
@@ -61,4 +62,11 @@ public class Product {
         this.inStock = inStock;
     }
 
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
 }

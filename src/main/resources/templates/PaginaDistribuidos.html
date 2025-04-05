@@ -42,13 +42,13 @@
             const productCard = `
         <div class="col-md-3">
             <div class="card mb-3">
-                <img src="${product.image}" class="card-img-top" alt="Imagen de ${product.name}">
+                <img src="${product.image}" class="card-img-top" alt="Imagen de ${product.name}" onerror="this.onerror=null; this.src='/static/default-image.png'">
                 <div class="card-body">
                     <h5 class="card-title">${product.name}</h5>
                     <p class="card-text">${product.description}</p>
                     <p class="card-text">Precio: $${product.price}</p>
                     <p class="card-text">${product.inStock ? 'Disponible' : 'No disponible'}</p>
-                    <button class="btn btn-success" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock})">Añadir al carrito</button>
+                    <button class="btn btn-success" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock}, '${product.image}')">Añadir al carrito</button>
                 </div>
             </div>
         </div>
@@ -58,15 +58,22 @@
     }
 
     // Función para añadir un producto al carrito
-    async function addToCart(id, name, price, description, inStock) {
-        const product = { id, name, price, description, inStock };
+    async function addToCart(id, name, price, description, inStock, image) {
+        const product = {
+            id,
+            name,
+            price,
+            description,
+            inStock,
+            image // Agregamos el atributo "image" al producto enviado al carrito
+        };
 
         const response = await fetch('/carts/active/products', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify(product), // Envía el producto como JSON al backend
+            body: JSON.stringify(product), // Convertir el producto a JSON
         });
 
         if (response.ok) {

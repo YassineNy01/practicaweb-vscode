@@ -16,7 +16,7 @@ public class ProductController {
         return products.values();
     }
 
-    @GetMapping("/{PaginaDistribuidos}")
+    @GetMapping("/{id}")
     public Product getProduct(@PathVariable Long id) {
         return products.get(id);
     }
@@ -51,6 +51,9 @@ public class ProductController {
                         break;
                     case "price":
                         product.setPrice((double) value);
+                        break;
+                    case "image": // Actualiza el campo de imagen si se incluye en los updates
+                        product.setImage((String) value);
                         break;
                 }
             });
