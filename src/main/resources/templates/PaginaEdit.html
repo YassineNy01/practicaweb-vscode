@@ -2,74 +2,176 @@
 <html lang="es">
 
 <head>
-    <title>Añadir producto</title>
+    <title>Modificar producto</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
 <body class="container mt-4">
-    <ol class="breadcrumb"> <!-- Las migas de pan no funcionan por algun motivo?-->
-        <li><a href="PaginaDistribuidos.html">Catálogo</a></li>
-        <li><a href="PaginaProducto.html">Producto</a></li>
-        <li><a href="PaginaEdit.html">Modificar</a></li>
-    </ol>
-    <h2>Modificar producto</h2>
+    <div class="container main-container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a id="ir-catalogo" href="/PaginaDistribuidos">Catálogo</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Producto</li>
+            </ol>
+        </nav>
 
-<form action="procesar_producto.php" method="POST">
-    <div class="mb-3">
-        <label for="nombre" class="form-label">Nombre del artículo:</label>
-        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Introduce nombre" required>
+        <h2 class="text-center">Modificar producto</h2>
+
+        <form action="procesar_producto.php" method="POST">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del artículo:</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Introduce nombre" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="precio" class="form-label">Precio del artículo:</label>
+                <div class="input-group">
+                    <input type="number" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
+                    <select id="moneda" name="moneda" class="form-select">
+                        <option value="EUR">€</option>
+                        <option value="USD">$</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="tipo" class="form-label">Tipo de artículo:</label>
+                <select id="tipo" name="tipo" class="form-select">
+                    <option value="Camiseta">Camiseta</option>
+                    <option value="Camisa">Camisa</option>
+                    <option value="Pantalón">Pantalón</option>
+                    <option value="Ropa interior">Ropa interior</option>
+                    <option value="Sombrero/Gorro">Sombrero/Gorro</option>
+                    <option value="Guantes">Guantes</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="imagen" class="form-label">Imagen (URL):</label>
+                <input type="url" class="form-control" id="imagen" name="imagen" placeholder="Introduce URL de la imagen">
+            </div>
+
+            <div class="mb-3">
+                <label for="descripcion" class="form-label">Descripción:</label>
+                <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Descripción del artículo"></textarea>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="stock" name="stock">
+                <label for="stock" class="form-check-label">Se encuentra disponible en stock</label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a id="cancelar-edicion" href="#" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-success">Guardar cambios</button>
+                <button type="submit" class="btn btn-danger">Eliminar producto</button>
+            </div>
+        </form>
     </div>
 
-    <div class="mb-3">
-        <label for="precio" class="form-label">Precio del artículo:</label>
-        <div class="input-group">
-            <input type="number" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
-            <select id="moneda" name="moneda" class="form-select">
-                <option value="EUR">€</option>
-                <option value="USD">$</option>
-            </select>
-        </div>
-    </div>
+    <script>
+        // Función para obtener el parámetro 'id' de la URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
 
-    <div class="mb-3">
-        <label for="tipo" class="form-label">Tipo de artículo:</label>
-        <select id="tipo" name="tipo" class="form-select">
-            <option value="Camiseta">Camiseta</option>
-            <option value="Camisa">Camisa</option>
-            <option value="Pantalón">Pantalón</option>
-            <option value="Ropa interior">Ropa interior</option>
-            <option value="Sombrero/Gorro">Sombrero/Gorro</option>
-            <option value="Guantes">Guantes</option>
-        </select>
-    </div>
+        // Cargar datos del producto en PaginaEdit
+        async function loadProduct() {
+            const productId = getQueryParam('id');
+            if (!productId) {
+                alert('ID de producto no encontrado en la URL.');
+                return;
+            }
 
-    <div class="mb-3">
-        <label for="imagen" class="form-label">Imagen (URL):</label>
-        <input type="url" class="form-control" id="imagen" name="imagen" placeholder="Introduce URL de la imagen">
-    </div>
+            try {
+                const response = await fetch(`/products/${productId}`);
+                if (!response.ok) {
+                    throw new Error('Error al cargar el producto.');
+                }
 
-    <div class="mb-3">
-        <label for="descripcion" class="form-label">Descripción:</label>
-        <textarea id="descripcion" name="descripcion" class="form-control" rows="4" placeholder="Descripción del artículo"></textarea>
-    </div>
+                const product = await response.json();
 
-    <div class="mb-3 form-check">
-        <input type="checkbox" class="form-check-input" id="stock" name="stock">
-        <label for="stock" class="form-check-label">Se encuentra disponible en stock</label>
-    </div>
+                // Rellena los campos del formulario con los datos del producto
+                document.getElementById('nombre').value = product.name;
+                document.getElementById('precio').value = product.price;
+                document.getElementById('tipo').value = product.type;
+                document.getElementById('imagen').value = product.image;
+                document.getElementById('descripcion').value = product.description;
+                document.getElementById('stock').checked = product.inStock;
+            } catch (error) {
+                console.error('Error al cargar el producto:', error);
+                alert('Error al cargar los datos del producto.');
+            }
+        }
 
-    <div class="d-flex gap-2">
-        <a href="PaginaProducto.html" class="btn btn-secondary">Cancelar</a>
-        <button type="submit" class="btn btn-success">Guardar cambios</button>
-        <button type="submit" class="btn btn-danger">Eliminar producto</button>
-    </div>
+        // Guardar cambios
+        document.querySelector('.btn-success').addEventListener('click', async function (event) {
+            event.preventDefault();
+            const productId = getQueryParam('id');
 
+            const product = {
+                name: document.getElementById('nombre').value.trim(),
+                price: parseFloat(document.getElementById('precio').value.trim()),
+                type: document.getElementById('tipo').value.trim(),
+                image: document.getElementById('imagen').value.trim(),
+                description: document.getElementById('descripcion').value.trim(),
+                inStock: document.getElementById('stock').checked,
+            };
 
+            try {
+                const response = await fetch(`/products/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product),
+                });
 
-</form>
+                if (!response.ok) {
+                    throw new Error('Error al guardar los cambios.');
+                }
 
+                alert('Cambios guardados correctamente.');
+                window.location.href = `/PaginaProducto?id=${productId}`;
+            } catch (error) {
+                console.error('Error al guardar los cambios:', error);
+                alert('Error al guardar los cambios.');
+            }
+        });
+
+        // Eliminar producto
+        document.querySelector('.btn-danger').addEventListener('click', async function (event) {
+            event.preventDefault();
+            const productId = getQueryParam('id');
+
+            const confirmacion = confirm('¿Estás seguro de que deseas eliminar este producto?');
+            if (!confirmacion) return;
+
+            try {
+                const response = await fetch(`/products/${productId}`, { method: 'DELETE' });
+                if (!response.ok) {
+                    throw new Error('Error al eliminar el producto.');
+                }
+
+                alert('Producto eliminado correctamente.');
+                window.location.href = '/PaginaDistribuidos';
+            } catch (error) {
+                console.error('Error al eliminar el producto:', error);
+                alert('Error al eliminar el producto.');
+            }
+        });
+
+        // Cancelar edición
+        document.getElementById('cancelar-edicion').addEventListener('click', function (event) {
+            event.preventDefault();
+            const productId = getQueryParam('id');
+            window.location.href = `/PaginaProducto?id=${productId}`;
+        });
+
+        // Cargar datos al cargar la página
+        document.addEventListener('DOMContentLoaded', loadProduct);
+    </script>
 </body>
-</html>
 
+</html>
