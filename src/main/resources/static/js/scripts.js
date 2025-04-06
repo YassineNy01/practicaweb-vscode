@@ -2,8 +2,8 @@
 
 
 document.getElementById('ir-catalogo')?.addEventListener('click', function(event) {
-    event.preventDefault(); // Evita el comportamiento predeterminado del enlace
-    window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
+    event.preventDefault();
+    window.location.href = '/PaginaDistribuidos';
 });
 
 
@@ -109,7 +109,7 @@ document.querySelector('.btn-danger')?.addEventListener('click', function(event)
 // Button"Cancelar" in PaginaComprar.html
 document.getElementById('cancelar-compra')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaCarrito'; // Redirige a la página del carrito
+    window.location.href = '/PaginaCarrito';
 });
 
 // Button "Comprar" in PaginaComprar.html
@@ -153,7 +153,7 @@ document.getElementById('modificar-producto')?.addEventListener('click', functio
 // Button "Ir al catálogo desde el carrito"
 document.getElementById('ir-catalogo-desde-carro')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
+    window.location.href = '/PaginaDistribuidos'; /
 });
 
 
@@ -202,7 +202,7 @@ if (window.location.pathname === '/PaginaEdit') {
             })
             .then(data => {
                 alert('Producto actualizado correctamente.');
-                window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de guardar
+                window.location.href = '/PaginaDistribuidos';
             })
             .catch(error => {
                 console.error('Error:', error);
@@ -215,7 +215,7 @@ if (window.location.pathname === '/PaginaEdit') {
         event.preventDefault();
         const confirmacion = confirm('¿Estás seguro de que deseas cancelar los cambios?');
         if (confirmacion) {
-            window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo
+            window.location.href = '/PaginaDistribuidos';
         }
     });
 
@@ -237,7 +237,7 @@ if (window.location.pathname === '/PaginaEdit') {
                     throw new Error('Error al eliminar el producto');
                 }
                 alert('Producto eliminado correctamente.');
-                window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de eliminar
+                window.location.href = '/PaginaDistribuidos';
             })
             .catch(error => {
                 console.error('Error:', error);
