@@ -153,7 +153,7 @@ document.getElementById('modificar-producto')?.addEventListener('click', functio
 // Button "Ir al catálogo desde el carrito"
 document.getElementById('ir-catalogo-desde-carro')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaDistribuidos'; /
+    window.location.href = '/PaginaDistribuidos';
 });
 
 
