@@ -1,0 +1,162 @@
+{
+    "info": {
+        "_postman_id": "6d23d062-5f3f-4f69-845d-9cd909ad22f3",
+        "name": "PracticaWeb API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "GET all products",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/products",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products"]
+                }
+            }
+        },
+        {
+            "name": "GET product by ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/products/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "POST new product",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Producto Test\",\n  \"price\": 19.99,\n  \"image\": \"test.jpg\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/products",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products"]
+                }
+            }
+        },
+        {
+            "name": "PUT update product",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Producto Actualizado\",\n  \"price\": 24.99,\n  \"image\": \"nuevo.jpg\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/products/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "PATCH update product price",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"price\": 12.50\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:8080/products/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "DELETE product",
+            "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/products/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["products", "1"]
+                }
+            }
+        },
+        {
+            "name": "GET cart",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/cart",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["cart"]
+                }
+            }
+        },
+        {
+            "name": "POST add to cart",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/cart/add/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["cart", "add", "1"]
+                }
+            }
+        },
+        {
+            "name": "POST remove from cart",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:8080/cart/remove/1",
+                    "protocol": "http",
+                    "host": ["localhost"],
+                    "port": "8080",
+                    "path": ["cart", "remove", "1"]
+                }
+            }
+        }
+    ]
+}
