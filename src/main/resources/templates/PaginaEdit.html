@@ -29,23 +29,7 @@
                 <label for="precio" class="form-label">Precio del artículo:</label>
                 <div class="input-group">
                     <input type="number" class="form-control" id="precio" name="precio" placeholder="Introduce precio" required>
-                    <select id="moneda" name="moneda" class="form-select">
-                        <option value="EUR">€</option>
-                        <option value="USD">$</option>
-                    </select>
                 </div>
-            </div>
-
-            <div class="mb-3">
-                <label for="tipo" class="form-label">Tipo de artículo:</label>
-                <select id="tipo" name="tipo" class="form-select">
-                    <option value="Camiseta">Camiseta</option>
-                    <option value="Camisa">Camisa</option>
-                    <option value="Pantalón">Pantalón</option>
-                    <option value="Ropa interior">Ropa interior</option>
-                    <option value="Sombrero/Gorro">Sombrero/Gorro</option>
-                    <option value="Guantes">Guantes</option>
-                </select>
             </div>
 
             <div class="mb-3">
@@ -97,7 +81,6 @@
                 //Fill in the form fields with the product information
                 document.getElementById('nombre').value = product.name;
                 document.getElementById('precio').value = product.price;
-                document.getElementById('tipo').value = product.type;
                 document.getElementById('imagen').value = product.image;
                 document.getElementById('descripcion').value = product.description;
                 document.getElementById('stock').checked = product.inStock;
@@ -115,7 +98,6 @@
             const product = {
                 name: document.getElementById('nombre').value.trim(),
                 price: parseFloat(document.getElementById('precio').value.trim()),
-                type: document.getElementById('tipo').value.trim(),
                 image: document.getElementById('imagen').value.trim(),
                 description: document.getElementById('descripcion').value.trim(),
                 inStock: document.getElementById('stock').checked,
