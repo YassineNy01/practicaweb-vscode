@@ -1,12 +1,12 @@
 /* ============================================
-   Variables: Paleta de colores y tipografías
+   Variables: Color palette and fonts
 ============================================ */
 :root {
-    --primary-color: #ffffff;       /* Blanco puro para texto */
-    --secondary-color: #f8f9fa;    /* Gris claro para fondos */
-    --accent-color: #ffc107;       /* Amarillo para acentos */
-    --accent-hover: #ffdd57;       /* Hover amarillo más claro */
-    --background-color: #000000;   /* Fondo negro */
+    --primary-color: #ffffff;       /* Pure white for text */
+    --secondary-color: #f8f9fa;    /* Light gray for backgrounds */
+    --accent-color: #ffc107;       /* Yellow for accents */
+    --accent-hover: #ffdd57;       /* Lighter yellow hover */
+    --background-color: #000000;   /* Black background */
     --font-base: 'Open Sans', sans-serif;
     --font-header: 'Montserrat', sans-serif;
     --transition-speed: 0.3s;
@@ -15,7 +15,7 @@
 }
 
 /* ============================================
-   Reset y estilos básicos
+   Reset and basic styles
 ============================================ */
 *,
 *::before,
@@ -25,20 +25,20 @@
     box-sizing: border-box;
 }
 
-/* Fondo negro con imagen */
+/* Black background with image */
 body {
     background-color: #000;
-    background-image: url('https://blog.retif.es/wp-content/uploads/blog_retif_2-1.jpg'); /* Imagen de fondo */
+    background-image: url('https://blog.retif.es/wp-content/uploads/blog_retif_2-1.jpg'); /* Background image */
     background-size: cover;
     background-position: center;
-    color: #fff; /* Texto blanco para contraste */
+    color: #fff; /* White text for contrast */
     font-family: var(--font-base);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
 /* ============================================
-   Contenedor principal y layout
+   Main container and layout
 ============================================ */
 .container {
     max-width: 1200px;
@@ -46,16 +46,16 @@ body {
     padding: 20px;
 }
 
-/* Contenedor principal */
+/* Main container */
 .main-container {
-    background-color: rgba(0, 0, 0, 0.8); /* Fondo semitransparente */
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent background */
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
 
 /* ============================================
-   Tipografía y Encabezados
+   Typography and headings
 ============================================ */
 h1, h2, h3 {
     font-family: var(--font-header);
@@ -65,7 +65,7 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
-/* Contenedor centrado para el nombre de la tienda */
+/* Centered container for the store name */
 .header-container {
     text-align: center;
     margin-top: 20px;
@@ -82,36 +82,36 @@ h1, h2, h3 {
 p {
     margin-bottom: 15px;
     font-size: 1rem;
-    color: #d1d1d1; /* Gris claro para párrafos */
+    color: #d1d1d1; /* Light gray for paragraphs */
 }
 
-/* Título grande y centrado para la página inicial */
+/* Large and centered title for the homepage */
 .display-4 {
     font-size: 3rem;
     font-weight: bold;
-    color: #ffc107; /* Amarillo */
+    color: #ffc107; /* Yellow */
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
     margin-bottom: 20px;
 }
 
-/* Nombre del producto en las páginas individuales */
+/* Product name on individual pages */
 #product-name {
     font-size: 2rem;
     font-weight: bold;
-    color: #ffc107; /* Amarillo */
+    color: #ffc107; /* Yellow */
     text-align: center;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
 }
 
-/* Texto de descripción y precio */
+/* Text for description and price */
 #product-description,
 #product-price {
     font-size: 1.1rem;
-    color: #d1d1d1; /* Gris claro */
+    color: #d1d1d1; /* Light gray */
 }
 
 /* ============================================
-   Breadcrumb: Navegación limpia y sofisticada
+   Breadcrumb: Clean and sophisticated navigation
 ============================================ */
 .breadcrumb {
     background-color: rgba(255, 255, 255, 0.1);
@@ -122,7 +122,7 @@ p {
 }
 
 .breadcrumb-item a {
-    color: #ffc107; /* Amarillo */
+    color: #ffc107; /* Yellow */
     font-size: 1.2rem;
     font-weight: bold;
     text-decoration: none;
@@ -135,7 +135,7 @@ p {
 }
 
 /* ============================================
-   Botones: Estilo minimalista con interactividad
+   Buttons: Minimalist style with interactivity
 ============================================ */
 .btn {
     border-radius: 4px;
@@ -151,7 +151,7 @@ p {
     box-shadow: var(--shadow-medium);
 }
 
-/* Botón primario: Azul */
+/* Primary button: Blue */
 .btn-primary {
     background-color: #007bff;
     border-color: #007bff;
@@ -163,7 +163,7 @@ p {
     border-color: #0056b3;
 }
 
-/* Botón secundario: Gris claro */
+/* Secondary button: Light gray */
 .btn-secondary {
     background-color: #6c757d;
     border: none;
@@ -173,7 +173,7 @@ p {
     background-color: #5a6268;
 }
 
-/* Botón éxito y peligro */
+/* Success and danger buttons */
 .btn-success {
     background-color: #28a745;
     border: none;
@@ -195,7 +195,7 @@ p {
 }
 
 /* ============================================
-   Formularios y Controles: Diseño limpio y moderno
+   Forms and controls: Clean and modern design
 ============================================ */
 .form-control,
 .form-select {
@@ -204,7 +204,7 @@ p {
     padding: 10px;
     font-size: 1rem;
     transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
-    background-color: #222; /* Fondo oscuro para inputs */
+    background-color: #222; /* Dark background for inputs */
     color: var(--primary-color);
 }
 
@@ -221,7 +221,7 @@ p {
 }
 
 /* ============================================
-   Imágenes y Tarjetas de Productos
+   Images and Product Cards
 ============================================ */
 .img-thumbnail {
     border: none;
@@ -236,9 +236,9 @@ p {
     box-shadow: var(--shadow-medium);
 }
 
-/* Tarjeta de producto (card) */
+/* Product card */
 .card {
-    background-color: rgba(34, 34, 34, 0.9); /* Fondo oscuro semitransparente */
+    background-color: rgba(34, 34, 34, 0.9); /* Semi-transparent dark background */
     border-radius: 6px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -264,22 +264,22 @@ p {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.25rem;
     margin-bottom: 10px;
-    color: #ffc107; /* Amarillo para el nombre del producto */
+    color: #ffc107; /* Yellow for product name */
     text-transform: capitalize;
-    text-decoration: none; /* Elimina el subrayado de los enlaces */
+    text-decoration: none; /* Remove underline for links */
 }
 
 .card .card-title:hover {
-    color: #ffdd57; /* Amarillo más claro al pasar el ratón */
+    color: #ffdd57; /* Lighter yellow on hover */
 }
 
 .card .card-text {
     font-size: 0.95rem;
-    color: #d1d1d1; /* Gris claro para la descripción y el precio */
+    color: #d1d1d1; /* Light gray for description and price */
 }
 
 /* ============================================
-   Responsividad: Adaptación para dispositivos móviles
+   Responsiveness: Adaptation for mobile devices
 ============================================ */
 @media (max-width: 768px) {
     .container {
@@ -295,7 +295,7 @@ p {
 }
 
 /* ============================================
-   Texto centrado
+   Centered text
 ============================================ */
 .text-center {
     text-align: center;
