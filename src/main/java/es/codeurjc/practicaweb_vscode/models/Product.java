@@ -6,22 +6,21 @@ public class Product {
     private Double price;
     private String description;
     private Boolean inStock;
-    private String image; // Nuevo atributo para la URL de la imagen
+    private String image; //
 
-    // Constructor con parámetros
+
     public Product(Long id, String name, Double price, String description, Boolean inStock, String image) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
         this.inStock = inStock;
-        this.image = image; // Asignar el valor del nuevo campo
+        this.image = image;
     }
 
-    // Constructor vacío
-    public Product() {}
 
-    // Getters y setters
+
+    // Getters and setters
     public Long getId() {
         return id;
     }

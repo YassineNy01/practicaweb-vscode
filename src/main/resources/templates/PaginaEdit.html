@@ -72,13 +72,13 @@
     </div>
 
     <script>
-        // Función para obtener el parámetro 'id' de la URL
+        // Function to get the 'id' parameter from the URL
         function getQueryParam(param) {
             const urlParams = new URLSearchParams(window.location.search);
             return urlParams.get(param);
         }
 
-        // Cargar datos del producto en PaginaEdit
+        // Upload product data to PaginaEdit
         async function loadProduct() {
             const productId = getQueryParam('id');
             if (!productId) {
@@ -94,7 +94,7 @@
 
                 const product = await response.json();
 
-                // Rellena los campos del formulario con los datos del producto
+                //Fill in the form fields with the product information
                 document.getElementById('nombre').value = product.name;
                 document.getElementById('precio').value = product.price;
                 document.getElementById('tipo').value = product.type;
@@ -107,7 +107,7 @@
             }
         }
 
-        // Guardar cambios
+        // Save changes
         document.querySelector('.btn-success').addEventListener('click', async function (event) {
             event.preventDefault();
             const productId = getQueryParam('id');
@@ -140,7 +140,7 @@
             }
         });
 
-        // Eliminar producto
+        // delete prdct
         document.querySelector('.btn-danger').addEventListener('click', async function (event) {
             event.preventDefault();
             const productId = getQueryParam('id');
@@ -162,14 +162,14 @@
             }
         });
 
-        // Cancelar edición
+        // Cancell edition
         document.getElementById('cancelar-edicion').addEventListener('click', function (event) {
             event.preventDefault();
             const productId = getQueryParam('id');
             window.location.href = `/PaginaProducto?id=${productId}`;
         });
 
-        // Cargar datos al cargar la página
+        // Load data on page load
         document.addEventListener('DOMContentLoaded', loadProduct);
     </script>
 </body>

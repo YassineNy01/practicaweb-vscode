@@ -9,12 +9,12 @@
 </head>
 
 <body>
-    <!-- Contenedor del nombre de la tienda -->
+
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Contenedor principal -->
+
     <div class="container main-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -59,12 +59,12 @@
     </div>
 
     <script>
-        // Función para añadir un producto al backend
+        // Function add product to backend
         async function addProduct() {
             const name = document.getElementById('nombre').value;
             const price = parseFloat(document.getElementById('precio').value);
             const description = document.getElementById('descripcion').value;
-            const image = document.getElementById('imagen').value; // URL de la imagen
+            const image = document.getElementById('imagen').value; // URL of image
             const inStock = document.getElementById('stock').checked;
 
             const response = await fetch('/products', {
@@ -77,7 +77,7 @@
                 })
             });
 
-            // Redirigir al catálogo después de agregar
+            // Redirect to catalog after adding
             if (response.ok) {
                 window.location.href = "/PaginaDistribuidos";
             } else {

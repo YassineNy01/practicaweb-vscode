@@ -8,16 +8,16 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        /* Fondo negro con imagen */
+        /* Black background with image */
         body {
             background-color: #000;
             background-image: url('https://blog.retif.es/wp-content/uploads/blog_retif_2-1.jpg'); /* Cambia esta URL por la imagen de tu tienda */
             background-size: cover;
             background-position: center;
-            color: #fff; /* Texto blanco para contraste */
+            color: #fff; /* white text */
         }
 
-        /* Contenedor centrado para el nombre de la tienda */
+
         .header-container {
             text-align: center;
             margin-top: 20px;
@@ -39,7 +39,7 @@
         }
 
         .breadcrumb-item a {
-            color: #ffc107; /* Amarillo */
+            color: #ffc107; /* yellohw */
             font-size: 1.2rem;
             font-weight: bold;
         }
@@ -48,7 +48,7 @@
             color: #fff;
         }
 
-        /* Botones */
+        /* Btns */
         .btn-primary {
             background-color: #007bff;
             border-color: #007bff;
@@ -71,7 +71,7 @@
             border-color: #a71d2a;
         }
 
-        /* Contenedor principal */
+        /* Contenainer main */
         .main-container {
             background-color: rgba(0, 0, 0, 0.8); /* Fondo semitransparente */
             padding: 20px;
@@ -79,7 +79,7 @@
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
         }
 
-        /* Texto centrado */
+        /* Text  */
         .text-center {
             text-align: center;
         }
@@ -87,14 +87,14 @@
 </head>
 
 <body>
-    <!-- Contenedor del nombre de la tienda -->
+    <!-- Container name  -->
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Contenedor principal -->
+    <!-- Container main -->
     <div class="container main-container">
-        <!-- Título grande y centrado para la página inicial -->
+        <!-- Large, centered title for the home page -->
         <div class="text-center mb-4">
             <h1 class="display-4">Catálogo de Productos</h1>
         </div>
@@ -109,7 +109,7 @@
         </div>
 
         <div id="productos" class="row py-3">
-            <!-- Aquí se insertarán los productos dinámicamente -->
+            <!-- Products will be inserted dynamically here-->
             <div class="card">
                 <h5 class="card-title">Nombre del producto</h5>
                 <p class="card-text">Descripción del producto</p>
@@ -120,7 +120,7 @@
     </div>
 
     <script>
-        // Función para cargar los productos desde el backend
+        // Function to load products from the backend
         async function loadProducts() {
             const response = await fetch('/products');
             const products = await response.json();
@@ -141,9 +141,9 @@
                                     <p class="card-text">${product.inStock ? 'Disponible' : 'No disponible'}</p>
                                 </div>
                             </a>
-                            <!-- Botón para añadir al carrito -->
+                            <!-- Btn add cart -->
                             <button class="btn btn-success mb-2" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock}, '${product.image}')">Añadir al carrito</button>
-                            <!-- Botón para eliminar el producto -->
+                            <!-- BTN delete product-->
                             <button class="btn btn-danger" onclick="deleteProduct(${product.id})">Eliminar</button>
                         </div>
                     </div>
@@ -152,7 +152,7 @@
             });
         }
 
-        // Función para añadir un producto al carrito
+        // FuncTION ADD
         async function addToCart(id, name, price, description, inStock, image) {
             const product = {
                 id,
@@ -183,7 +183,7 @@
             }
         }
 
-        // Función para eliminar un producto por ID
+        // Function delete product by ID
         async function deleteProduct(productId) {
             const confirmed = confirm('¿Estás seguro de que deseas eliminar este producto?');
             if (!confirmed) return;
@@ -195,7 +195,7 @@
 
                 if (response.ok) {
                     alert('Producto eliminado correctamente.');
-                    loadProducts(); // Recarga los productos después de eliminar
+                    loadProducts();
                 } else {
                     alert('Error al eliminar el producto.');
                 }
@@ -205,7 +205,7 @@
             }
         }
 
-        // Cargar los productos al cargar la página
+        // Load products on page load
         document.addEventListener('DOMContentLoaded', loadProducts);
     </script>
 </body>

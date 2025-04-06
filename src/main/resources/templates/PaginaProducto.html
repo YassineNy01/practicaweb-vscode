@@ -9,12 +9,12 @@
 </head>
 
 <body>
-    <!-- Contenedor del nombre de la tienda -->
+    <!-- Container name-->
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Contenedor principal -->
+    <!-- Container main -->
     <div class="container main-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -43,13 +43,13 @@
     </div>
 
     <script>
-        // Función para obtener el parámetro 'id' de la URL
+        // Function to get the 'id' parameter from the URL
         function getQueryParam(param) {
             const urlParams = new URLSearchParams(window.location.search);
             return urlParams.get(param);
         }
 
-        // Función para cargar los datos del producto
+        // Functon load
         async function loadProduct() {
             const productId = getQueryParam('id'); // Obtener el ID del producto
             if (!productId) {
@@ -65,7 +65,7 @@
 
                 const product = await response.json();
 
-                // Actualiza los elementos de la página con los datos del producto
+                // Updates page elements with product data
                 document.getElementById('product-name').textContent = product.name;
                 document.getElementById('product-type').textContent = product.type;
                 document.getElementById('product-stock').textContent = product.inStock ? 'Sí' : 'No';
@@ -74,7 +74,7 @@
                 document.getElementById('product-image').src = product.image || '../static/assets/Placeholder.png';
                 document.getElementById('product-image').alt = `Imagen de ${product.name}`;
 
-                // Actualiza el enlace del botón "Modificar" con el ID del producto
+                // Update the "Edit" button link with the product ID
                 document.getElementById('modificar-producto').href = `/PaginaEdit?id=${productId}`;
             } catch (error) {
                 console.error('Error cargando el producto:', error);
@@ -82,7 +82,7 @@
             }
         }
 
-        // Cargar los datos del producto al cargar la página
+        // Load product data on page load
         document.addEventListener('DOMContentLoaded', loadProduct);
     </script>
 </body>

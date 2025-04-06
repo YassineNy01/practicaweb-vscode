@@ -1,37 +1,37 @@
 // scripts.js
 
-// Breadcrumb "Catálogo" en PaginaAdd.html
+
 document.getElementById('ir-catalogo')?.addEventListener('click', function(event) {
     event.preventDefault(); // Evita el comportamiento predeterminado del enlace
     window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
 });
 
-// Breadcrumb "Carrito" en PaginaComprar.html
+
 document.getElementById('ir-carrito')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaCarrito'; // Redirige a la página del carrito
+    window.location.href = '/PaginaCarrito';
 });
 
 // Breadcrumb "Producto"
 document.getElementById('ir-producto')?.addEventListener('click', function(event) {
     event.preventDefault();
-    const productId = 1; // Cambia esto para obtener dinámicamente el ID del producto
+    const productId = 1;
     window.location.href = `/PaginaProducto?id=${productId}`;
 });
 
-// Botón "Cancelar" en PaginaAdd.html
+// Button "cancelar" in PaginaAdd.html
 document.getElementById('cancelar')?.addEventListener('click', function(event) {
-    event.preventDefault(); // Evita el comportamiento predeterminado del enlace
-    window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
+    event.preventDefault();
+    window.location.href = '/PaginaDistribuidos';
 });
 
-// Botón "Cancelar"
+// Button "Cancelar"
 document.getElementById('cancelar-edicion')?.addEventListener('click', function(event) {
     event.preventDefault();
     window.location.href = '/PaginaDistribuidos';
 });
 
-// Botón "Añadir artículo" en PaginaAdd.html
+// Button "Añadir artículo" in PaginaAdd.html
 document.getElementById('añadir-articulo')?.addEventListener('click', function(event) {
     // Obtén los valores de los campos
     const nombre = document.getElementById('nombre')?.value.trim();
@@ -49,18 +49,18 @@ document.getElementById('añadir-articulo')?.addEventListener('click', function(
     window.location.href = '/PaginaDistribuidos';
 });
 
-// Botón "Realizar compra" en PaginaCarrito.html
+// Button "Realizar compra" in PaginaCarrito.html
 document.getElementById('checkout-button')?.addEventListener('click', function() {
-    window.location.href = '/PaginaComprar'; // Redirige a la página de compra
+    window.location.href = '/PaginaComprar';
 });
 
-// Botón "Vaciar carrito" en PaginaCarrito.html
+// Button "Vaciar carrito" in PaginaCarrito.html
 document.getElementById('clear-cart-button')?.addEventListener('click', function() {
-    alert('Carrito vaciado'); // Muestra un mensaje de confirmación
+    alert('Carrito vaciado');
     document.getElementById('cart-items').innerHTML = '<p class="text-muted">No hay productos en el carrito.</p>'; // Limpia el contenido del carrito
 });
 
-// Botón "Guardar cambios"
+// Button "Guardar cambios"
 document.getElementById('guardar-cambios')?.addEventListener('click', function(event) {
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
@@ -96,7 +96,7 @@ document.getElementById('guardar-cambios')?.addEventListener('click', function(e
         });
 });
 
-// Botón "Eliminar producto"
+// Button "Eliminar producto"
 document.querySelector('.btn-danger')?.addEventListener('click', function(event) {
     const confirmacion = confirm('¿Estás seguro de que deseas eliminar este producto?');
     if (!confirmacion) {
@@ -106,13 +106,13 @@ document.querySelector('.btn-danger')?.addEventListener('click', function(event)
     alert('Producto eliminado correctamente.');
 });
 
-// Botón "Cancelar" en PaginaComprar.html
+// Button"Cancelar" in PaginaComprar.html
 document.getElementById('cancelar-compra')?.addEventListener('click', function(event) {
     event.preventDefault();
     window.location.href = '/PaginaCarrito'; // Redirige a la página del carrito
 });
 
-// Botón "Comprar" en PaginaComprar.html
+// Button "Comprar" in PaginaComprar.html
 document.getElementById('realizar-compra')?.addEventListener('click', function(event) {
     const numeroTarjeta = document.getElementById('numerotarjeta')?.value.trim();
     const fechaCaduca = document.getElementById('fechacaduca')?.value.trim();
@@ -124,45 +124,45 @@ document.getElementById('realizar-compra')?.addEventListener('click', function(e
 
     if (!numeroTarjeta || !fechaCaduca || !numeroSeguridad || !direccion || !codigoPostal || !telefono || !terminos) {
         alert('Por favor, rellena todos los campos y acepta los términos y condiciones antes de realizar la compra.');
-        return; // Detiene la ejecución si algún campo está vacío
+        return;
     }
 
     alert('Compra realizada correctamente.');
-    window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de la compra
+    window.location.href = '/PaginaDistribuidos';
 });
 
-// Botón "Carrito"
+// Button "Carrito"
 document.getElementById('ir-carrito')?.addEventListener('click', function(event) {
-    event.preventDefault(); // Evita el comportamiento predeterminado del enlace
-    window.location.href = '/PaginaCarrito'; // Redirige a la página del carrito
+    event.preventDefault();
+    window.location.href = '/PaginaCarrito';
 });
 
-// Botón "Nuevo producto"
+// Button "Nuevo producto"
 document.getElementById('nuevo-producto')?.addEventListener('click', function(event) {
-    event.preventDefault(); // Evita el comportamiento predeterminado del enlace
-    window.location.href = '/PaginaAdd'; // Redirige a la página para añadir un nuevo producto
+    event.preventDefault();
+    window.location.href = '/PaginaAdd';
 });
 
-// Botón "Modificar producto"
+// Button "Modificar producto"
 document.getElementById('modificar-producto')?.addEventListener('click', function(event) {
     event.preventDefault();
-    const productId = 1; // Cambia esto para obtener dinámicamente el ID del producto
+    const productId = 1;
     window.location.href = `/PaginaEdit?id=${productId}`;
 });
 
-// Botón "Ir al catálogo desde el carrito"
+// Button "Ir al catálogo desde el carrito"
 document.getElementById('ir-catalogo-desde-carro')?.addEventListener('click', function(event) {
     event.preventDefault();
     window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
 });
 
-// Redirigir al hacer clic en el nombre de la tienda
+
 document.getElementById('nombre-tienda')?.addEventListener('click', function(event) {
-    event.preventDefault(); // Evita el comportamiento predeterminado
-    window.location.href = '/PaginaPrincipal'; // Redirige a la página principal
+    event.preventDefault();
+    window.location.href = '/PaginaPrincipal';
 });
 
-// Botón "Guardar cambios" en PaginaEdit.html
+
 if (window.location.pathname === '/PaginaEdit') {
     document.getElementById('guardar-cambios')?.addEventListener('click', function(event) {
         const urlParams = new URLSearchParams(window.location.search);
@@ -180,7 +180,7 @@ if (window.location.pathname === '/PaginaEdit') {
             return;
         }
 
-        // Lógica para enviar los datos al backend
+
         fetch(`/products/${productId}`, {
             method: 'PUT',
             headers: {
@@ -210,7 +210,7 @@ if (window.location.pathname === '/PaginaEdit') {
             });
     });
 
-    // Botón "Cancelar edición" en PaginaEdit.html
+
     document.getElementById('cancelar-edicion')?.addEventListener('click', function(event) {
         event.preventDefault();
         const confirmacion = confirm('¿Estás seguro de que deseas cancelar los cambios?');
@@ -219,7 +219,7 @@ if (window.location.pathname === '/PaginaEdit') {
         }
     });
 
-    // Botón "Eliminar producto" en PaginaEdit.html
+    // Button "Eliminar producto" in PaginaEdit.html
     document.getElementById('eliminar-producto')?.addEventListener('click', function(event) {
         event.preventDefault();
         const urlParams = new URLSearchParams(window.location.search);
@@ -228,7 +228,7 @@ if (window.location.pathname === '/PaginaEdit') {
         const confirmacion = confirm('¿Estás seguro de que deseas eliminar este producto?');
         if (!confirmacion) return;
 
-        // Lógica para eliminar el producto
+
         fetch(`/products/${productId}`, {
             method: 'DELETE',
         })
@@ -245,7 +245,7 @@ if (window.location.pathname === '/PaginaEdit') {
             });
     });
 
-    // Cargar datos del producto en PaginaEdit
+
     document.addEventListener('DOMContentLoaded', function() {
         const urlParams = new URLSearchParams(window.location.search);
         const productId = urlParams.get('id');
