@@ -15,7 +15,8 @@ document.getElementById('ir-carrito')?.addEventListener('click', function(event)
 // Breadcrumb "Producto"
 document.getElementById('ir-producto')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaProducto'; // Redirige a la página del producto
+    const productId = 1; // Cambia esto para obtener dinámicamente el ID del producto
+    window.location.href = `/PaginaProducto?id=${productId}`;
 });
 
 // Botón "Cancelar" en PaginaAdd.html
@@ -27,9 +28,8 @@ document.getElementById('cancelar')?.addEventListener('click', function(event) {
 // Botón "Cancelar"
 document.getElementById('cancelar-edicion')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaProducto'; // Redirige a la página del producto
+    window.location.href = '/PaginaDistribuidos';
 });
-
 
 // Botón "Añadir artículo" en PaginaAdd.html
 document.getElementById('añadir-articulo')?.addEventListener('click', function(event) {
@@ -61,20 +61,39 @@ document.getElementById('clear-cart-button')?.addEventListener('click', function
 });
 
 // Botón "Guardar cambios"
-document.querySelector('.btn-success')?.addEventListener('click', function(event) {
-    const nombre = document.getElementById('nombre')?.value.trim();
-    const precio = document.getElementById('precio')?.value.trim();
-    const tipo = document.getElementById('tipo')?.value.trim();
-    const imagen = document.getElementById('imagen')?.value.trim();
-    const descripcion = document.getElementById('descripcion')?.value.trim();
+document.getElementById('guardar-cambios')?.addEventListener('click', function(event) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const precio = document.getElementById('precio').value.trim();
+    const tipo = document.getElementById('tipo').value.trim();
+    const imagen = document.getElementById('imagen').value.trim();
+    const descripcion = document.getElementById('descripcion').value.trim();
 
     if (!nombre || !precio || !tipo || !imagen || !descripcion) {
         alert('Por favor, rellena todos los campos antes de guardar los cambios.');
-        event.preventDefault();
         return;
     }
 
-    alert('Cambios guardados correctamente.');
+    fetch(`/products/${productId}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ name: nombre, price: precio, type: tipo, image: imagen, description: descripcion }),
+    })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Error al guardar los cambios');
+            }
+            alert('Cambios guardados correctamente.');
+            window.location.href = '/PaginaDistribuidos';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Ocurrió un error al guardar los cambios.');
+        });
 });
 
 // Botón "Eliminar producto"
@@ -111,6 +130,7 @@ document.getElementById('realizar-compra')?.addEventListener('click', function(e
     alert('Compra realizada correctamente.');
     window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de la compra
 });
+
 // Botón "Carrito"
 document.getElementById('ir-carrito')?.addEventListener('click', function(event) {
     event.preventDefault(); // Evita el comportamiento predeterminado del enlace
@@ -126,7 +146,8 @@ document.getElementById('nuevo-producto')?.addEventListener('click', function(ev
 // Botón "Modificar producto"
 document.getElementById('modificar-producto')?.addEventListener('click', function(event) {
     event.preventDefault();
-    window.location.href = '/PaginaEdit'; // Redirige a la página de edición
+    const productId = 1; // Cambia esto para obtener dinámicamente el ID del producto
+    window.location.href = `/PaginaEdit?id=${productId}`;
 });
 
 // Botón "Ir al catálogo desde el carrito"
@@ -134,3 +155,113 @@ document.getElementById('ir-catalogo-desde-carro')?.addEventListener('click', fu
     event.preventDefault();
     window.location.href = '/PaginaDistribuidos'; // Redirige a la página de catálogo
 });
+
+// Redirigir al hacer clic en el nombre de la tienda
+document.getElementById('nombre-tienda')?.addEventListener('click', function(event) {
+    event.preventDefault(); // Evita el comportamiento predeterminado
+    window.location.href = '/PaginaPrincipal'; // Redirige a la página principal
+});
+
+// Botón "Guardar cambios" en PaginaEdit.html
+if (window.location.pathname === '/PaginaEdit') {
+    document.getElementById('guardar-cambios')?.addEventListener('click', function(event) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        const nombre = document.getElementById('nombre').value.trim();
+        const precio = document.getElementById('precio').value.trim();
+        const tipo = document.getElementById('tipo').value.trim();
+        const imagen = document.getElementById('imagen').value.trim();
+        const descripcion = document.getElementById('descripcion').value.trim();
+
+        if (!nombre || !precio || !tipo || !imagen || !descripcion) {
+            alert('Por favor, rellena todos los campos antes de guardar los cambios.');
+            event.preventDefault();
+            return;
+        }
+
+        // Lógica para enviar los datos al backend
+        fetch(`/products/${productId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                nombre,
+                precio,
+                tipo,
+                imagen,
+                descripcion,
+            }),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error en la solicitud');
+                }
+                return response.json();
+            })
+            .then(data => {
+                alert('Producto actualizado correctamente.');
+                window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de guardar
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ocurrió un error al actualizar el producto.');
+            });
+    });
+
+    // Botón "Cancelar edición" en PaginaEdit.html
+    document.getElementById('cancelar-edicion')?.addEventListener('click', function(event) {
+        event.preventDefault();
+        const confirmacion = confirm('¿Estás seguro de que deseas cancelar los cambios?');
+        if (confirmacion) {
+            window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo
+        }
+    });
+
+    // Botón "Eliminar producto" en PaginaEdit.html
+    document.getElementById('eliminar-producto')?.addEventListener('click', function(event) {
+        event.preventDefault();
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        const confirmacion = confirm('¿Estás seguro de que deseas eliminar este producto?');
+        if (!confirmacion) return;
+
+        // Lógica para eliminar el producto
+        fetch(`/products/${productId}`, {
+            method: 'DELETE',
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Error al eliminar el producto');
+                }
+                alert('Producto eliminado correctamente.');
+                window.location.href = '/PaginaDistribuidos'; // Redirige al catálogo después de eliminar
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Ocurrió un error al intentar eliminar el producto.');
+            });
+    });
+
+    // Cargar datos del producto en PaginaEdit
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        if (productId) {
+            fetch(`/products/${productId}`)
+                .then(response => response.json())
+                .then(product => {
+                    document.getElementById('nombre').value = product.name;
+                    document.getElementById('precio').value = product.price;
+                    document.getElementById('tipo').value = product.type;
+                    document.getElementById('imagen').value = product.image;
+                    document.getElementById('descripcion').value = product.description;
+                })
+                .catch(error => console.error('Error al cargar el producto:', error));
+        }
+    });
+}
+

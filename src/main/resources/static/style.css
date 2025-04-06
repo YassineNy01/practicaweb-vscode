@@ -1,17 +1,17 @@
 /* ============================================
-   Variables: Paleta de colores, tipografías y transiciones
+   Variables: Paleta de colores y tipografías
 ============================================ */
 :root {
-    --primary-color: #004225;       /* Verde oscuro, base Lacoste */
-    --secondary-color: #ffffff;     /* Blanco puro */
-    --accent-color: #8cc63f;        /* Verde claro para acentos */
-    --accent-hover: #7ab832;        /* Hover acentuado */
-    --bg-gradient: linear-gradient(135deg, #f7f7f7 0%, #ffffff 100%);
+    --primary-color: #ffffff;       /* Blanco puro para texto */
+    --secondary-color: #f8f9fa;    /* Gris claro para fondos */
+    --accent-color: #ffc107;       /* Amarillo para acentos */
+    --accent-hover: #ffdd57;       /* Hover amarillo más claro */
+    --background-color: #000000;   /* Fondo negro */
     --font-base: 'Open Sans', sans-serif;
     --font-header: 'Montserrat', sans-serif;
     --transition-speed: 0.3s;
-    --shadow-light: 0 2px 6px rgba(0,0,0,0.1);
-    --shadow-medium: 0 4px 12px rgba(0,0,0,0.15);
+    --shadow-light: 0 2px 6px rgba(255, 255, 255, 0.1);
+    --shadow-medium: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
 
 /* ============================================
@@ -25,10 +25,14 @@
     box-sizing: border-box;
 }
 
+/* Fondo negro con imagen */
 body {
+    background-color: #000;
+    background-image: url('https://blog.retif.es/wp-content/uploads/blog_retif_2-1.jpg'); /* Imagen de fondo */
+    background-size: cover;
+    background-position: center;
+    color: #fff; /* Texto blanco para contraste */
     font-family: var(--font-base);
-    background: var(--bg-gradient);
-    color: var(--primary-color);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
@@ -42,6 +46,14 @@ body {
     padding: 20px;
 }
 
+/* Contenedor principal */
+.main-container {
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo semitransparente */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
 /* ============================================
    Tipografía y Encabezados
 ============================================ */
@@ -53,29 +65,72 @@ h1, h2, h3 {
     text-transform: uppercase;
 }
 
+/* Contenedor centrado para el nombre de la tienda */
+.header-container {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.header-container h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
 p {
     margin-bottom: 15px;
     font-size: 1rem;
+    color: #d1d1d1; /* Gris claro para párrafos */
+}
+
+/* Título grande y centrado para la página inicial */
+.display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffc107; /* Amarillo */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+}
+
+/* Nombre del producto en las páginas individuales */
+#product-name {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffc107; /* Amarillo */
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* Texto de descripción y precio */
+#product-description,
+#product-price {
+    font-size: 1.1rem;
+    color: #d1d1d1; /* Gris claro */
 }
 
 /* ============================================
    Breadcrumb: Navegación limpia y sofisticada
 ============================================ */
 .breadcrumb {
-    background: transparent;
-    padding: 0;
-    margin-bottom: 25px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 20px;
     font-size: 0.9rem;
 }
 
 .breadcrumb-item a {
-    color: var(--accent-color);
+    color: #ffc107; /* Amarillo */
+    font-size: 1.2rem;
+    font-weight: bold;
     text-decoration: none;
     transition: color var(--transition-speed);
 }
 
 .breadcrumb-item a:hover {
-    color: var(--accent-hover);
+    color: #fff;
     text-decoration: underline;
 }
 
@@ -96,27 +151,29 @@ p {
     box-shadow: var(--shadow-medium);
 }
 
-/* Botón primario: Verde oscuro */
+/* Botón primario: Azul */
 .btn-primary {
-    background-color: var(--primary-color);
-    border: none;
-    color: var(--secondary-color);
+    background-color: #007bff;
+    border-color: #007bff;
+    font-weight: bold;
+    color: var(--background-color);
 }
 .btn-primary:hover {
-    background-color: #00341d;
+    background-color: #0056b3;
+    border-color: #0056b3;
 }
 
-/* Botón secundario: Verde acento */
+/* Botón secundario: Gris claro */
 .btn-secondary {
-    background-color: var(--accent-color);
+    background-color: #6c757d;
     border: none;
-    color: var(--secondary-color);
+    color: var(--primary-color);
 }
 .btn-secondary:hover {
-    background-color: var(--accent-hover);
+    background-color: #5a6268;
 }
 
-/* Botón éxito y peligro (manteniendo coherencia con Bootstrap) */
+/* Botón éxito y peligro */
 .btn-success {
     background-color: #28a745;
     border: none;
@@ -128,11 +185,13 @@ p {
 
 .btn-danger {
     background-color: #dc3545;
-    border: none;
+    border-color: #dc3545;
+    font-weight: bold;
     color: #fff;
 }
 .btn-danger:hover {
-    background-color: #c82333;
+    background-color: #a71d2a;
+    border-color: #a71d2a;
 }
 
 /* ============================================
@@ -145,17 +204,20 @@ p {
     padding: 10px;
     font-size: 1rem;
     transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    background-color: #222; /* Fondo oscuro para inputs */
+    color: var(--primary-color);
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 5px rgba(0, 66, 37, 0.3);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
 }
 
 .form-label {
     margin-bottom: 8px;
     font-weight: 600;
+    color: var(--primary-color);
 }
 
 /* ============================================
@@ -175,75 +237,45 @@ p {
 }
 
 /* Tarjeta de producto (card) */
-.product-card {
-    background-color: var(--secondary-color);
+.card {
+    background-color: rgba(34, 34, 34, 0.9); /* Fondo oscuro semitransparente */
     border-radius: 6px;
     overflow: hidden;
-    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     margin-bottom: 30px;
-    box-shadow: var(--shadow-light);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
 }
 
-.product-card:hover {
+.card:hover {
     transform: translateY(-5px);
-    box-shadow: var(--shadow-medium);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
 }
 
-.product-card img {
+.card img {
     width: 100%;
     display: block;
 }
 
-.product-card .card-body {
+.card .card-body {
     padding: 15px;
 }
 
-.product-card .card-title {
-    font-family: var(--font-header);
+.card .card-title {
+    font-family: 'Montserrat', sans-serif;
     font-size: 1.25rem;
     margin-bottom: 10px;
-    color: var(--primary-color);
+    color: #ffc107; /* Amarillo para el nombre del producto */
     text-transform: capitalize;
+    text-decoration: none; /* Elimina el subrayado de los enlaces */
 }
 
-.product-card .card-text {
+.card .card-title:hover {
+    color: #ffdd57; /* Amarillo más claro al pasar el ratón */
+}
+
+.card .card-text {
     font-size: 0.95rem;
-    color: #555;
-}
-
-/* ============================================
-   Secciones y Espaciados en Formularios y Contenido
-============================================ */
-.row.border {
-    background-color: var(--secondary-color);
-    padding: 20px;
-    margin-bottom: 30px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-}
-
-/* ============================================
-   Enlaces y Detalles Adicionales
-============================================ */
-a {
-    color: var(--accent-color);
-    text-decoration: none;
-    transition: color var(--transition-speed);
-}
-
-a:hover {
-    color: var(--accent-hover);
-    text-decoration: underline;
-}
-
-/* ============================================
-   Mensajes, Alertas y Notificaciones
-============================================ */
-.alert {
-    padding: 15px;
-    border-radius: 4px;
-    margin-bottom: 20px;
-    font-size: 0.95rem;
+    color: #d1d1d1; /* Gris claro para la descripción y el precio */
 }
 
 /* ============================================
@@ -261,33 +293,10 @@ a:hover {
         font-size: 0.9rem;
     }
 }
-/* Animación exclusiva para el título Urban Threads */
-.titulo-animado {
-    font-size: 2.5rem;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: bold;
-    text-transform: uppercase;
+
+/* ============================================
+   Texto centrado
+============================================ */
+.text-center {
     text-align: center;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: mover-gradiente 3s ease-in-out infinite;
-}
-
-@keyframes mover-gradiente {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-.titulo-animado:hover {
-    transform: scale(1.1);
-    transition: transform 0.3s ease-in-out;
 }

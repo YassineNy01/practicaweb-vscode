@@ -2,85 +2,93 @@
 <html lang="es">
 
 <head>
-    <title>Proceder al pago</title>
+    <meta charset="UTF-8">
+    <title>Proceder al Pago</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 
-<body class="container mt-4 form">
-<nav aria-label="breadcrumb">
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/PaginaDistribuidos">Catálogo</a></li>
-        <li class="breadcrumb-item"><a href="/PaginaCarrito">Carrito</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Pago</li>
-    </ol>
-</nav>
-
-<div class="row y-3">
-    <div class="col md-8">
-        <h2>Proceder al pago</h2>
+<body>
+    <!-- Contenedor del nombre de la tienda -->
+    <div class="container header-container">
+        <h1>Urban Threads</h1>
     </div>
-</div>
 
-<div class="row py-3 border rounded-2">
-    <div class="col md-4">
-        <label for="numerotarjeta" class="form-label">Número de tarjeta:</label>
-        <input type="text" class="form-control" id="numerotarjeta" name="Número tarjeta" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+    <!-- Contenedor principal -->
+    <div class="container main-container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/PaginaDistribuidos">Catálogo</a></li>
+                <li class="breadcrumb-item"><a href="/PaginaCarrito">Carrito</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Pago</li>
+            </ol>
+        </nav>
+
+        <!-- Título de la página -->
+        <div class="text-center mb-4">
+            <h1 class="display-4">Proceder al Pago</h1>
+        </div>
+
+        <!-- Formulario de pago -->
+        <form id="payment-form" class="container mt-4">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="numerotarjeta" class="form-label">Número de tarjeta:</label>
+                    <input type="text" class="form-control" id="numerotarjeta" name="numerotarjeta" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="fechacaduca" class="form-label">Fecha de expiración:</label>
+                    <input type="text" class="form-control" id="fechacaduca" name="fechacaduca" placeholder="MM/YY" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="seguridad" class="form-label">Número de seguridad:</label>
+                    <input type="text" class="form-control" id="seguridad" name="seguridad" placeholder="XXX" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="direccion" class="form-label">Dirección:</label>
+                    <input type="text" class="form-control" id="direccion" name="direccion" placeholder="Dirección de la entrega" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="postal" class="form-label">Código postal:</label>
+                    <input type="text" class="form-control" id="postal" name="postal" placeholder="Código postal" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="telefono" class="form-label">Teléfono:</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" placeholder="Número de contacto" required>
+                </div>
+            </div>
+
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="Terms" name="Terms" required>
+                <label for="Terms" class="form-check-label">He leído y acepto los <a href="#">términos y condiciones</a></label>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="text-center mt-4">
+                <a href="/PaginaCarrito" class="btn btn-secondary">Cancelar</a>
+                <button id="realizar-compra" type="button" class="btn btn-success">Comprar</button>
+            </div>
+        </form>
     </div>
-    <div class="col md-2">
-        <label for="fechacaduca" class="form-label">Fecha de expiración:</label>
-        <input type="date" class="form-control" id="fechacaduca" name="Fecha de expiración" placeholder="mm/yy" required>
-    </div>
-    <div class="col md-2">
-        <label for="seguridad" class="form-label">Número de seguridad:</label>
-        <input type="text" class="form-control" id="seguridad" name="Número de seguridad" placeholder="XXX" required>
-    </div>
-</div>
 
-<br>
+    <script>
+        // Simula enviar el total al backend cuando el botón "Comprar" es presionado.
+        document.getElementById('realizar-compra').addEventListener('click', async () => {
+            const response = await fetch('/carts/active'); // Cargar el carrito activo
+            const cart = await response.json();
 
-<div class="row py-3 border rounded-2">
-    <div class="col md-4">
-        <label for="direccion" class="form-label">Dirección:</label>
-        <input type="text" class="form-control" id="direccion" name="Dirección" placeholder="Dirección de la entrega" required>
-    </div>
-    <div class="col md-2">
-        <label for="postal" class="form-label">Código postal:</label>
-        <input type="text" class="form-control" id="postal" name="Código postal" placeholder="Código" required>
-    </div>
-    <div class="col md-2">
-        <label for="telefono" class="form-label">Teléfono:</label>
-        <input type="text" class="form-control" id="telefono" name="Teléfono" placeholder="Número de contacto" required>
-    </div>
-</div>
+            if (cart.products.length === 0) {
+                alert('El carrito está vacío. Agrega productos antes de comprar.');
+                return;
+            }
 
-<br>
-
-<div class="mb-3 form-check">
-    <label for="Terms" class="form-check-label">He leído y acepto los <a href="#">términos y condiciones</a></label>
-    <input type="checkbox" class="form-check-input" id="Terms" name="Terminos" required>
-</div>
-
-<div class="d-flex gap-2">
-    <a href="/PaginaCarrito" class="btn btn-secondary">Cancelar</a>
-    <button id="realizar-compra" type="button" class="btn btn-success">Comprar</button>
-</div>
-<script>
-    // Simula enviar el total al backend cuando el botón "Comprar" es presionado.
-    document.getElementById('realizar-compra').addEventListener('click', async () => {
-        const response = await fetch('/carts/active'); // Cargar el carrito activo
-        const cart = await response.json();
-
-        if (cart.products.length === 0) {
-            alert('El carrito está vacío. Agrega productos antes de comprar.');
-            return;
-        }
-
-        alert(`Compra realizada con éxito. Total pagado: $${cart.totalPrice.toFixed(2)}`);
-        window.location.href = "/PaginaDistribuidos"; // Redirige de regreso al catálogo
-    });
-</script>
+            alert(`Compra realizada con éxito. Total pagado: $${cart.totalPrice.toFixed(2)}`);
+            window.location.href = "/PaginaDistribuidos"; // Redirige de regreso al catálogo
+        });
+    </script>
 <script src="/js/scripts.js"></script>
 </body>
 
