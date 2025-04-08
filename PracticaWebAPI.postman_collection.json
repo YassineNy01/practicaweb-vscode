@@ -11,7 +11,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                    "raw": "http://localhost:8080/products",
+                    "raw": "http://localhost:8080/PaginaCarrito",
                     "protocol": "http",
                     "host": ["localhost"],
                     "port": "8080",
