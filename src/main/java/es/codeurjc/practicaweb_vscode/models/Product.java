@@ -6,8 +6,8 @@ public class Product {
     private Double price;
     private String description;
     private Boolean inStock;
-    private String image; //
-
+    private String image;
+    
 
     public Product(Long id, String name, Double price, String description, Boolean inStock, String image) {
         this.id = id;
@@ -17,8 +17,6 @@ public class Product {
         this.inStock = inStock;
         this.image = image;
     }
-
-
 
     // Getters and setters
     public Long getId() {
@@ -68,4 +66,5 @@ public class Product {
     public void setImage(String image) {
         this.image = image;
     }
+
 }

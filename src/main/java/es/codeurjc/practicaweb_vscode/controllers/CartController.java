@@ -1,11 +1,18 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
-import es.codeurjc.practicaweb_vscode.models.Cart;
-import es.codeurjc.practicaweb_vscode.models.Product;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import es.codeurjc.practicaweb_vscode.models.Cart;
+import es.codeurjc.practicaweb_vscode.models.Product;
 
 @RestController
 @RequestMapping("/carts")
@@ -38,11 +45,12 @@ public class CartController {
     @PostMapping("/active/products")
     public Cart addProductToActiveCart(@RequestBody Product product) {
         Cart cart = getActiveCart();
+        if (product.getInStock() == null || !product.getInStock()) {
+            throw new RuntimeException("Error: El producto no tiene stock disponible");
+        }
 
         if (cart != null) {
             cart.addProduct(product);
-
-
             cart.getTotalPrice();
         } else {
             throw new RuntimeException("Error: No se pudo encontrar o crear un carrito activo");

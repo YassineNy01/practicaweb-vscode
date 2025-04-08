@@ -9,12 +9,32 @@
 </head>
 
 <body>
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Urban Threads</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/PaginaDistribuidos">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/PaginaCarrito">Carrito</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
     <!-- container name -->
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Container main  -->
+    <!-- Container main -->
     <div class="container main-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -28,12 +48,12 @@
             <h1 class="display-4">Carrito de Compras</h1>
         </div>
 
-        <!-- List of products in the cart-->
+        <!-- List of products in the cart -->
         <div id="cart-items" class="mb-4">
             <p class="text-muted">Cargando productos del carrito...</p>
         </div>
 
-        <!--Show the total to pay -->
+        <!-- Show the total to pay -->
         <div id="cart-total" class="mt-3 text-center">
             <p class="fw-bold">Total a pagar: <span id="total-amount">$0.00</span></p>
         </div>
