@@ -41,13 +41,13 @@ public class Cart {
         return totalPrice;
     }
 
-    // Agregar producto al carrito
+
     public void addProduct(Product product) {
         this.products.add(product);
         this.totalPrice += product.getPrice();
     }
 
-    // Eliminar producto del carrito
+
     public void removeProduct(Long productId) {
         for (Product product : products) {
             if (product.getId().equals(productId)) {
@@ -58,13 +58,13 @@ public class Cart {
         }
     }
 
-    // Vaciar el carrito
+
     public void clearCart() {
         this.products.clear();
         this.totalPrice = 0.0;
     }
 
-    // Recalcular el precio total
+
     private void recalculateTotal() {
         this.totalPrice = products.stream().mapToDouble(Product::getPrice).sum();
     }

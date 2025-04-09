@@ -9,12 +9,32 @@
 </head>
 
 <body>
-    <!-- Contenedor del nombre de la tienda -->
+    <!-- Navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Urban Threads</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/PaginaDistribuidos">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/PaginaCarrito">Carrito</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Container name -->
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Contenedor principal -->
+    <!-- Container main -->
     <div class="container main-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -24,12 +44,12 @@
             </ol>
         </nav>
 
-        <!-- Título de la página -->
+        <!-- Títle -->
         <div class="text-center mb-4">
             <h1 class="display-4">Proceder al Pago</h1>
         </div>
 
-        <!-- Formulario de pago -->
+        <!-- Payment form-->
         <form id="payment-form" class="container mt-4">
             <div class="row mb-3">
                 <div class="col-md-6">
@@ -66,7 +86,7 @@
                 <label for="Terms" class="form-check-label">He leído y acepto los <a href="#">términos y condiciones</a></label>
             </div>
 
-            <!-- Botones de acción -->
+            <!-- acction butns-->
             <div class="text-center mt-4">
                 <a href="/PaginaCarrito" class="btn btn-secondary">Cancelar</a>
                 <button id="realizar-compra" type="button" class="btn btn-success">Comprar</button>
@@ -75,9 +95,9 @@
     </div>
 
     <script>
-        // Simula enviar el total al backend cuando el botón "Comprar" es presionado.
+        // Simulates sending the total to the backend when the "Buy" button is pressed.
         document.getElementById('realizar-compra').addEventListener('click', async () => {
-            const response = await fetch('/carts/active'); // Cargar el carrito activo
+            const response = await fetch('/carts/active'); // Load the active cart
             const cart = await response.json();
 
             if (cart.products.length === 0) {
@@ -86,7 +106,7 @@
             }
 
             alert(`Compra realizada con éxito. Total pagado: $${cart.totalPrice.toFixed(2)}`);
-            window.location.href = "/PaginaDistribuidos"; // Redirige de regreso al catálogo
+            window.location.href = "/PaginaDistribuidos"; // Redirects back to the catalog
         });
     </script>
 <script src="/js/scripts.js"></script>

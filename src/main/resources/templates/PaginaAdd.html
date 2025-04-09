@@ -9,12 +9,31 @@
 </head>
 
 <body>
-    <!-- Contenedor del nombre de la tienda -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Urban Threads</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/PaginaDistribuidos">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/PaginaCarrito">Carrito</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
     <div class="container header-container">
         <h1>Urban Threads</h1>
     </div>
 
-    <!-- Contenedor principal -->
+
     <div class="container main-container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
@@ -59,12 +78,12 @@
     </div>
 
     <script>
-        // Función para añadir un producto al backend
+        // Function add product to backend
         async function addProduct() {
             const name = document.getElementById('nombre').value;
             const price = parseFloat(document.getElementById('precio').value);
             const description = document.getElementById('descripcion').value;
-            const image = document.getElementById('imagen').value; // URL de la imagen
+            const image = document.getElementById('imagen').value; // URL of image
             const inStock = document.getElementById('stock').checked;
 
             const response = await fetch('/products', {
@@ -77,7 +96,7 @@
                 })
             });
 
-            // Redirigir al catálogo después de agregar
+            // Redirect to catalog after adding
             if (response.ok) {
                 window.location.href = "/PaginaDistribuidos";
             } else {

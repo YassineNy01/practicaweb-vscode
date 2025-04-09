@@ -23,13 +23,13 @@ public class ProductController {
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-        // Genera un ID único para el nuevo producto
+
         product.setId(nextId++);
 
-        // Almacena el producto en el mapa
+
         products.put(product.getId(), product);
 
-        // Devuelve el producto recién agregado
+
         return product;
     }
 
@@ -52,7 +52,7 @@ public class ProductController {
                     case "price":
                         product.setPrice((double) value);
                         break;
-                    case "image": // Actualiza el campo de imagen si se incluye en los updates
+                    case "image":
                         product.setImage((String) value);
                         break;
                 }
