@@ -1,48 +1,53 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
 import es.codeurjc.practicaweb_vscode.models.Product;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+
+import es.codeurjc.practicaweb_vscode.Repositories.ProductRepository;
 import java.util.*;
 
 @RestController
 @RequestMapping("/products")
 public class ProductController {
-    private Map<Long, Product> products = new HashMap<>();
+
+    @Autowired
+    private ProductRepository products;
+
     private long nextId = 1;
 
     @GetMapping
     public Collection<Product> getAllProducts() {
-        return products.values();
+        return products.findAll();
     }
 
     @GetMapping("/{id}")
     public Product getProduct(@PathVariable Long id) {
-        return products.get(id);
+        return products.getReferenceById(id);
     }
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-
         product.setId(nextId++);
-
-
-        products.put(product.getId(), product);
-
-
+        products.save(product);
         return product;
     }
 
     @PutMapping("/{id}")
     public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
         product.setId(id);
-        products.put(id, product);
+
+        products.deleteById(id);
+        products.save(product);
+
         return product;
     }
 
     @PatchMapping("/{id}")
     public Product patchProduct(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
-        Product product = products.get(id);
+        Product product = products.getReferenceById(id);
         if (product != null) {
             updates.forEach((key, value) -> {
                 switch (key) {
@@ -63,7 +68,7 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id) {
-        products.remove(id);
+        products.deleteById(id);
     }
 
 }

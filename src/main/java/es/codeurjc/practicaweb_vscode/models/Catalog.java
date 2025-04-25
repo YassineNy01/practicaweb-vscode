@@ -4,9 +4,22 @@ package es.codeurjc.practicaweb_vscode.models;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+
+
+@Entity
 public class Catalog {
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
     private String catalogName;
+
+    @OneToMany(cascade =  CascadeType.ALL)
     private List<Product> products;
 
     public Catalog() {
