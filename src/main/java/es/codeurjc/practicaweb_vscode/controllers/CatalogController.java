@@ -20,17 +20,14 @@ import es.codeurjc.practicaweb_vscode.models.Product;
 @RequestMapping("/catalogs")
 public class CatalogController {
 
-    //private static List<Catalog> catalogList = new ArrayList<>();
     
     @Autowired
     private CatalogRepository catalogList;
     
-    private static Long currentCatalogId = 1L;
 
     // CREATE - POST /catalogs
     @PostMapping
     public Catalog createCatalog(@RequestBody Catalog catalog) {
-        catalog.setId(currentCatalogId++);
         catalogList.save(catalog);
         return catalog;
     }
@@ -66,7 +63,7 @@ public class CatalogController {
     // DELETE /catalogs/{catalogId}/products/{productId}
     @DeleteMapping("/{catalogId}/products/{productId}")
     public Catalog removeProductFromCatalog(@PathVariable Long catalogId, @PathVariable Long productId) {
-        Catalog catalog = catalogList.getReferenceById(productId);
+        Catalog catalog = catalogList.getReferenceById(catalogId);
 
         if (catalog != null) {
             catalog.removeProduct(productId);

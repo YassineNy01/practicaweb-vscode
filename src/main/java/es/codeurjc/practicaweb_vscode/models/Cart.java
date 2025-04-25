@@ -3,19 +3,32 @@ package es.codeurjc.practicaweb_vscode.models;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+
+@Entity
 public class Cart {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+
+    @ManyToMany
+    @JoinTable (
+        name = "cart_products",
+        joinColumns = @JoinColumn(name = "cart_id"),
+        inverseJoinColumns = @JoinColumn(name = "product_id")
+    )   
     private List<Product> products;
+
     private Double totalPrice;
 
     public Cart() {
-        this.products = new ArrayList<>();
-        this.totalPrice = 0.0;
-    }
-
-    public Cart(Long id) {
-        this.id = id;
         this.products = new ArrayList<>();
         this.totalPrice = 0.0;
     }
@@ -49,6 +62,7 @@ public class Cart {
 
 
     public void removeProduct(Long productId) {
+
         for (Product product : products) {
             if (product.getId().equals(productId)) {
                 this.totalPrice -= product.getPrice();

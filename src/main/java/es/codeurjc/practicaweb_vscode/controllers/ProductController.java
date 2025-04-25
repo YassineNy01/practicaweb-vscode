@@ -16,11 +16,10 @@ public class ProductController {
     @Autowired
     private ProductRepository products;
 
-    private long nextId = 1;
-
     @GetMapping
-    public Collection<Product> getAllProducts() {
-        return products.findAll();
+    public List<Product> getAllProducts() {
+        List<Product> aux = products.findAll();
+        return aux;
     }
 
     @GetMapping("/{id}")
@@ -30,7 +29,6 @@ public class ProductController {
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-        product.setId(nextId++);
         products.save(product);
         return product;
     }

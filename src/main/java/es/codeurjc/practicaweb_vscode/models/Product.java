@@ -1,9 +1,13 @@
 package es.codeurjc.practicaweb_vscode.models;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Product {
@@ -18,9 +22,17 @@ public class Product {
     private Boolean inStock;
     private String image;
     
+    @ManyToOne 
+    private Catalog catalog;
 
-    public Product(Long id, String name, Double price, String description, Boolean inStock, String image) {
-        this.id = id;
+    @ManyToMany
+    private List<Cart> carts;
+
+    public Product() {
+        // Para que JPA deje de llorar
+    }
+
+    public Product(String name, Double price, String description, Boolean inStock, String image) {
         this.name = name;
         this.price = price;
         this.description = description;
@@ -35,6 +47,14 @@ public class Product {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Catalog getCatalog() {
+        return catalog;
+    }
+
+    public void setCatalog(Catalog catalog) {
+        this.catalog = catalog;
     }
 
     public String getName() {

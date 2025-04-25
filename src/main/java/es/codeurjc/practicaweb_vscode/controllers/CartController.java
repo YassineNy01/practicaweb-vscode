@@ -1,8 +1,8 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.codeurjc.practicaweb_vscode.Repositories.CartRepository;
 import es.codeurjc.practicaweb_vscode.models.Cart;
 import es.codeurjc.practicaweb_vscode.models.Product;
 
@@ -18,51 +19,46 @@ import es.codeurjc.practicaweb_vscode.models.Product;
 @RequestMapping("/carts")
 public class CartController {
 
-    private static List<Cart> cartList = new ArrayList<>();
-    private static Long currentCartId = 1L;
-    private static Long currentUserCartId = null; //
 
+    @Autowired
+    private CartRepository cartList;
 
-    public Cart getActiveCart() {
-        if (currentUserCartId == null) {
-            Cart newCart = new Cart(currentCartId++);
-            currentUserCartId = newCart.getId();
-            cartList.add(newCart);
-        }
-
-        return cartList.stream()
-                .filter(c -> c.getId().equals(currentUserCartId))
-                .findFirst()
-                .orElse(null);
+    @PostMapping
+    public Cart createCart(@RequestBody Cart cart) {
+        cartList.save(cart);
+        return cart;
     }
 
-
-    @GetMapping("/active")
-    public Cart fetchActiveCart() {
-        return getActiveCart();
+    @GetMapping
+    public List<Cart> getAllCarts() {
+        return cartList.findAll();
     }
 
-    @PostMapping("/active/products")
-    public Cart addProductToActiveCart(@RequestBody Product product) {
-        Cart cart = getActiveCart();
-        if (product.getInStock() == null || !product.getInStock()) {
-            throw new RuntimeException("Error: El producto no tiene stock disponible");
-        }
+    @GetMapping("/{id}")
+    public Cart getCartById(@PathVariable Long id) {
+        return cartList.getReferenceById(id);
+    }
 
-        if (cart != null) {
-            cart.addProduct(product);
-            cart.getTotalPrice();
-        } else {
-            throw new RuntimeException("Error: No se pudo encontrar o crear un carrito activo");
-        }
+    @PostMapping("/{id}/products")
+    public Cart addProductToCart(@PathVariable Long id, @RequestBody Product product) {
+        Cart cart = cartList.getReferenceById(id);
 
+        if (cart != null){
+            if(product.getInStock()) {
+                cart.addProduct(product);
+            } else {
+                throw new RuntimeException("Error: El producto no tiene stock disponible");
+            }
+        } else{
+            throw new RuntimeException("Error: No se pudo cargar el carro");
+        }
         return cart;
     }
 
 
-    @DeleteMapping("/active/products/{productId}")
-    public Cart removeProductFromActiveCart(@PathVariable Long productId) {
-        Cart cart = getActiveCart();
+    @DeleteMapping("/{id}/products/{productId}")
+    public Cart removeProductFromCart(@PathVariable Long id, @PathVariable Long productId) {
+        Cart cart = cartList.getReferenceById(id);
 
         if (cart != null) {
             cart.removeProduct(productId);
@@ -72,9 +68,9 @@ public class CartController {
     }
 
 
-    @DeleteMapping("/active/clear")
-    public String clearActiveCart() {
-        Cart cart = getActiveCart();
+    @DeleteMapping("/{id}/clear")
+    public String clearActiveCart(@PathVariable Long id) {
+        Cart cart = cartList.getReferenceById(id);
 
         if (cart != null) {
             cart.clearCart();
@@ -85,8 +81,4 @@ public class CartController {
     }
 
 
-    @GetMapping
-    public List<Cart> getAllCarts() {
-        return cartList;
-    }
 }

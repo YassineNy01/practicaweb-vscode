@@ -4,7 +4,6 @@ package es.codeurjc.practicaweb_vscode.models;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,7 +18,7 @@ public class Catalog {
     private Long id;
     private String catalogName;
 
-    @OneToMany(cascade =  CascadeType.ALL)
+    @OneToMany
     private List<Product> products;
 
     public Catalog() {
@@ -27,8 +26,7 @@ public class Catalog {
         this.products = new ArrayList<>();
     }
 
-    public Catalog(Long id, String catalogName) {
-        this.id = id;
+    public Catalog( String catalogName) {
         this.catalogName = catalogName;
         this.products = new ArrayList<>();
     }
