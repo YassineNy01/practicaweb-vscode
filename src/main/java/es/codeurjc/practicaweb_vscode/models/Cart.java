@@ -57,19 +57,15 @@ public class Cart {
 
     public void addProduct(Product product) {
         this.products.add(product);
+        product.getCarts().add(this);
         this.totalPrice += product.getPrice();
     }
 
 
-    public void removeProduct(Long productId) {
-
-        for (Product product : products) {
-            if (product.getId().equals(productId)) {
-                this.totalPrice -= product.getPrice();
-                products.remove(product);
-                break;
-            }
-        }
+    public void removeProduct(Product product) {
+        this.products.remove(product);
+        product.getCarts().remove(this);
+        this.totalPrice -= product.getPrice();
     }
 
 

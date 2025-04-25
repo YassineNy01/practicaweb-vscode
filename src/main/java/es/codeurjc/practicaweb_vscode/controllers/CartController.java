@@ -44,8 +44,10 @@ public class CartController {
         Cart cart = cartList.getReferenceById(id);
 
         if (cart != null){
+
             if(product.getInStock()) {
                 cart.addProduct(product);
+                cartList.save(cart);
             } else {
                 throw new RuntimeException("Error: El producto no tiene stock disponible");
             }
@@ -61,7 +63,10 @@ public class CartController {
         Cart cart = cartList.getReferenceById(id);
 
         if (cart != null) {
-            cart.removeProduct(productId);
+            cart.removeProduct(cart.getProducts().stream()
+                    .filter(product -> product.getId().equals(productId))
+                    .findFirst()
+                    .orElse(null));
         }
 
         return cart;

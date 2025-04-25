@@ -173,7 +173,7 @@
         }
 
         // FuncTION ADD
-        async function addToCart(id, name, price, description, inStock, image) {
+        async function addToCart(cartID, id, name, price, description, inStock, image) {
             const product = {
                 id,
                 name,
@@ -184,7 +184,7 @@
             };
 
             try {
-                const response = await fetch('/carts/active/products', {
+                const response = await fetch(`/carts/${cartId}/products`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

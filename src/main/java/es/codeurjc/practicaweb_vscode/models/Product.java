@@ -25,7 +25,7 @@ public class Product {
     @ManyToOne 
     private Catalog catalog;
 
-    @ManyToMany
+    @ManyToMany(mappedBy = "products")
     private List<Cart> carts;
 
     public Product() {
@@ -97,4 +97,7 @@ public class Product {
         this.image = image;
     }
 
+    public List<Cart> getCarts() {
+        return carts;
+    }
 }
