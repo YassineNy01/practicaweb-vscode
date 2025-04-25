@@ -5,8 +5,8 @@ import es.codeurjc.practicaweb_vscode.models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import es.codeurjc.practicaweb_vscode.Service.ProductService;
 
-import es.codeurjc.practicaweb_vscode.Repositories.ProductRepository;
 import java.util.*;
 
 @RestController
@@ -14,38 +14,37 @@ import java.util.*;
 public class ProductController {
 
     @Autowired
-    private ProductRepository products;
+    private ProductService productService;
 
     @GetMapping
     public List<Product> getAllProducts() {
-        List<Product> aux = products.findAll();
-        return aux;
+        return  productService.getAllProducts();
     }
 
     @GetMapping("/{id}")
     public Product getProduct(@PathVariable Long id) {
-        return products.getReferenceById(id);
+        return productService.getProductById(id).orElseThrow(() -> new RuntimeException("No se encontró el producto con id: " + id));
     }
 
     @PostMapping
     public Product addProduct(@RequestBody Product product) {
-        products.save(product);
-        return product;
+        return productService.saveProduct(product);
     }
 
     @PutMapping("/{id}")
     public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
         product.setId(id);
 
-        products.deleteById(id);
-        products.save(product);
+        productService.deleteProduct(id);
+        productService.saveProduct(product);
 
         return product;
     }
 
+    // Revisar la implementacion del patch
     @PatchMapping("/{id}")
     public Product patchProduct(@PathVariable Long id, @RequestBody Map<String, Object> updates) {
-        Product product = products.getReferenceById(id);
+        Product product = productService.getProductById(id).orElseThrow(() -> new RuntimeException("No se encontró el producto con id: " + id));
         if (product != null) {
             updates.forEach((key, value) -> {
                 switch (key) {
@@ -66,7 +65,7 @@ public class ProductController {
 
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id) {
-        products.deleteById(id);
+        productService.deleteProduct(id);
     }
 
 }

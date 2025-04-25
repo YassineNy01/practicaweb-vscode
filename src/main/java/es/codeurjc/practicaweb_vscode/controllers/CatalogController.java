@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import es.codeurjc.practicaweb_vscode.Repositories.CatalogRepository;
+import es.codeurjc.practicaweb_vscode.Service.CatalogService;
 import es.codeurjc.practicaweb_vscode.models.Catalog;
 import es.codeurjc.practicaweb_vscode.models.Product;
 
@@ -22,20 +22,20 @@ public class CatalogController {
 
     
     @Autowired
-    private CatalogRepository catalogList;
+    private CatalogService catalogList;
     
 
     // CREATE - POST /catalogs
     @PostMapping
     public Catalog createCatalog(@RequestBody Catalog catalog) {
-        catalogList.save(catalog);
+        catalogList.saveCatalog(catalog);
         return catalog;
     }
 
     // READ - GET /catalogs
     @GetMapping
     public List<Catalog> getAllCatalogs() {
-        List<Catalog> auxCataloglList = catalogList.findAll();
+        List<Catalog> auxCataloglList = catalogList.getAllCatalogs();
         return auxCataloglList;
     }
 
@@ -43,14 +43,14 @@ public class CatalogController {
     @GetMapping("/{id}")
     public Catalog getCatalogById(@PathVariable Long id) {
         
-        return catalogList.getReferenceById(id);
+        return catalogList.getCatalogById(id);
     }
 
     // Add product to a specific catalog
     // POST /catalogs/{id}/products
     @PostMapping("/{id}/products")
     public Catalog addProductToCatalog(@PathVariable Long id, @RequestBody Product product) {
-        Catalog catalog = catalogList.getReferenceById(id);
+        Catalog catalog = catalogList.getCatalogById(id);
 
         if (catalog != null) {
             catalog.addProduct(product);
@@ -59,11 +59,10 @@ public class CatalogController {
         return catalog;
     }
 
-    // Remove product from a catalog
-    // DELETE /catalogs/{catalogId}/products/{productId}
+
     @DeleteMapping("/{catalogId}/products/{productId}")
     public Catalog removeProductFromCatalog(@PathVariable Long catalogId, @PathVariable Long productId) {
-        Catalog catalog = catalogList.getReferenceById(catalogId);
+        Catalog catalog = catalogList.getCatalogById(catalogId);
 
         if (catalog != null) {
             catalog.removeProduct(productId);
@@ -74,7 +73,7 @@ public class CatalogController {
     // DELETE - Delete a catalog entirely
     @DeleteMapping("/{id}")
     public String deleteCatalog(@PathVariable Long id) {
-        catalogList.deleteById(id);
+        catalogList.deleteCatalog(id);
 
         return "Catalog with ID " + id + " was removed.";
     }

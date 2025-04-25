@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import es.codeurjc.practicaweb_vscode.Repositories.CartRepository;
+import es.codeurjc.practicaweb_vscode.Service.CartService;
 import es.codeurjc.practicaweb_vscode.models.Cart;
 import es.codeurjc.practicaweb_vscode.models.Product;
 
@@ -21,33 +21,33 @@ public class CartController {
 
 
     @Autowired
-    private CartRepository cartList;
+    private CartService cartList;
 
     @PostMapping
     public Cart createCart(@RequestBody Cart cart) {
-        cartList.save(cart);
+        cartList.saveCart(cart);
         return cart;
     }
 
     @GetMapping
     public List<Cart> getAllCarts() {
-        return cartList.findAll();
+        return cartList.getAllCarts();
     }
 
     @GetMapping("/{id}")
     public Cart getCartById(@PathVariable Long id) {
-        return cartList.getReferenceById(id);
+        return cartList.getCartById(id);
     }
 
     @PostMapping("/{id}/products")
     public Cart addProductToCart(@PathVariable Long id, @RequestBody Product product) {
-        Cart cart = cartList.getReferenceById(id);
+        Cart cart = cartList.getCartById(id);
 
         if (cart != null){
 
             if(product.getInStock()) {
                 cart.addProduct(product);
-                cartList.save(cart);
+                cartList.saveCart(cart);
             } else {
                 throw new RuntimeException("Error: El producto no tiene stock disponible");
             }
@@ -60,7 +60,7 @@ public class CartController {
 
     @DeleteMapping("/{id}/products/{productId}")
     public Cart removeProductFromCart(@PathVariable Long id, @PathVariable Long productId) {
-        Cart cart = cartList.getReferenceById(id);
+        Cart cart = cartList.getCartById(id);
 
         if (cart != null) {
             cart.removeProduct(cart.getProducts().stream()
@@ -75,7 +75,7 @@ public class CartController {
 
     @DeleteMapping("/{id}/clear")
     public String clearActiveCart(@PathVariable Long id) {
-        Cart cart = cartList.getReferenceById(id);
+        Cart cart = cartList.getCartById(id);
 
         if (cart != null) {
             cart.clearCart();
