@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
  import org.springframework.web.bind.annotation.GetMapping;
  import org.springframework.web.bind.annotation.RequestParam;
 
+import es.codeurjc.practicaweb_vscode.Service.CartService;
 import es.codeurjc.practicaweb_vscode.Service.CatalogService;
 import es.codeurjc.practicaweb_vscode.models.Catalog;
 
@@ -15,7 +16,8 @@ import org.springframework.ui.Model;
  
     @Autowired
     private CatalogService catalogList;
-
+    @Autowired
+    private CartService cartList;
 
      @GetMapping("/")
      public String home() {
@@ -26,15 +28,16 @@ import org.springframework.ui.Model;
      }
 
      @GetMapping("/PaginaDistribuidos")
-     public String paginaDistribuidos(@RequestParam(required = false) Long catalogId, Model model) {
-        if(catalogId == null) {
+     public String paginaDistribuidos(@RequestParam(required = false) Long catalogId, @RequestParam(required = false) Long cartId, Model model) {
+        if(catalogId == null || cartId == null) {
             catalogId = catalogList.getAllCatalogs().stream().findFirst()
                     .orElseThrow(() -> new RuntimeException("No se encontró ningún catálogo en la base de datos")).getId();
-                    return "redirect:/PaginaDistribuidos?catalogId=" + catalogId;
-        }else{
-            model.addAttribute("catalogId", catalogId);
+            cartId = cartList.getAllCarts().stream().findFirst()
+                    .orElseThrow(() -> new RuntimeException("No se encontró ningún carrito en la base de datos")).getId();
+                    return "redirect:/PaginaDistribuidos?catalogId=" + catalogId + "&cartId=" + cartId;
         }
-        return "PaginaDistribuidos"; 
+
+        return "PaginaDistribuidos";
      }
 
      @GetMapping("/PaginaAdd")

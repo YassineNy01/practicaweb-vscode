@@ -34,11 +34,8 @@ public class ProductController {
     @PutMapping("/{id}")
     public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
         product.setId(id);
+        return productService.saveProduct(product);
 
-        productService.deleteProduct(id);
-        productService.saveProduct(product);
-
-        return product;
     }
 
     // Revisar la implementacion del patch
