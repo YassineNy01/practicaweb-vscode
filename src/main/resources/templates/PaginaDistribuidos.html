@@ -136,7 +136,8 @@
             </div>
         </div>
 
-        <a href="/PaginaAdd" id="nuevo-producto" class="btn btn-primary" role="button">Nuevo Producto</a>
+        
+        <a href="#" id="nuevo-producto" class="btn btn-primary" role="button">Nuevo Producto</a>
     </div>
 
     <script>
@@ -228,7 +229,28 @@
 
         // Load products on page load
         document.addEventListener('DOMContentLoaded', loadProducts);
+
+        //button to add new product
+        document.addEventListener('DOMContentLoaded', () => {
+        const catalogId = getQueryParam('catalogId');
+        const nuevoProductoBtn = document.getElementById('nuevo-producto');
+    
+        if (catalogId) {
+            nuevoProductoBtn.href = `/PaginaAdd?catalogId=${catalogId}`;
+            console.log(`Enlace actualizado: ${nuevoProductoBtn.href}`);
+        } else {
+            console.error('No se encontró el ID del catálogo en la URL.');
+            alert('No se encontró el ID del catálogo en la URL.');
+        }
+    });
+
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+    
     </script>
+
 </body>
 
 </html>

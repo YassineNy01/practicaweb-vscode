@@ -76,15 +76,21 @@
             </div>
         </form>
     </div>
-
+    
+    <script src="/js/scripts.js"></script>
     <script>
         // Function add product to backend
         async function addProduct() {
+            try{
             const name = document.getElementById('nombre').value;
             const price = parseFloat(document.getElementById('precio').value);
             const description = document.getElementById('descripcion').value;
             const image = document.getElementById('imagen').value; // URL of image
             const inStock = document.getElementById('stock').checked;
+
+            const catalogId = getQueryParam('catalogId');
+            console.log(`Catalog ID obtenido: ${catalogId}`);   
+
 
             const response = await fetch('/products', {
                 method: 'POST',
@@ -92,7 +98,7 @@
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    name, price, description, image, inStock // Aseguramos que incluya `image`
+                    name, price, description, image, inStock, catalogId // Aseguramos que incluya `image`
                 })
             });
 
@@ -102,10 +108,11 @@
             } else {
                 alert('Error al añadir el producto');
             }
-        }
+        }  catch (error) {
+        console.error('Error en la solicitud fetch:', error);
+        alert('Error en la solicitud al servidor');}
+     }
     </script>
-
-    <script src="/js/scripts.js"></script>
 </body>
 
 </html>

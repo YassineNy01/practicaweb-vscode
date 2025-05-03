@@ -1,5 +1,5 @@
 // scripts.js
-
+console.log('scripts.js cargado correctamente');
 
 document.getElementById('ir-catalogo')?.addEventListener('click', function(event) {
     event.preventDefault();
@@ -265,3 +265,7 @@ if (window.location.pathname === '/PaginaEdit') {
     });
 }
 
+function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
