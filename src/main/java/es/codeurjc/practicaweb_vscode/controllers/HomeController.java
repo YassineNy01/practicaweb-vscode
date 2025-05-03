@@ -46,7 +46,13 @@ import org.springframework.ui.Model;
         return "PaginaAdd"; 
     }
     @GetMapping("/PaginaCarrito")
-    public String paginaCarrito() {
+    public String paginaCarrito(@RequestParam(required = false) Long cartId, Model model) {
+        if(cartId == null) {
+            cartId = cartList.getAllCarts().stream().findFirst()
+                    .orElseThrow(() -> new RuntimeException("No se encontró ningún carrito en la base de datos")).getId();
+                    return "redirect:/PaginaCarrito?cartId=" + cartId;
+        }
+
         return "PaginaCarrito"; 
     }
     @GetMapping("/PaginaComprar")

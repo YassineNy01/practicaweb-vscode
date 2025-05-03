@@ -67,9 +67,29 @@
 
     <script>
         async function loadCart() {
-            const response = await fetch('/carts/active');
+            const cartId = getQueryParam('cartId');
+            if (!cartId) {
+                alert('No se encontró el ID del carrito en la URL.');
+                return;
+            }
+
+            try{
+            const response = await fetch(`/carts/${cartId}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            if (!response.ok) {
+                console.error('Error al cargar el carrito:', response.statusText);
+                return;
+            }
             const cart = await response.json();
             renderCartItems(cart.products, cart.totalPrice);
+        }
+            catch (error) {
+                console.error('Error al cargar el carrito:', error);
+            }
         }
 
         function renderCartItems(products, totalPrice) {
@@ -111,6 +131,13 @@
 
         // Load cart on startup
         document.addEventListener('DOMContentLoaded', loadCart);
+
+
+        function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
     </script>
 </body>
 

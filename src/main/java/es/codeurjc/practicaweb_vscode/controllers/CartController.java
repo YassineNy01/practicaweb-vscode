@@ -3,6 +3,7 @@ package es.codeurjc.practicaweb_vscode.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,11 +38,14 @@ public class CartController {
         return cartList.getAllCarts();
     }
 
-    @GetMapping("/{id}")
-    public Cart getCartById(@PathVariable Long id) {
-        return cartList.getCartById(id);
+    @GetMapping("/{cartId}")
+   public ResponseEntity<?> getCartById(@PathVariable Long cartId) {
+    Cart cart = cartList.getCartById(cartId);
+    if (cart == null) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Carrito no encontrado");
     }
-
+    return ResponseEntity.ok(cart);
+}
     @PostMapping("/{cartId}/products/{productId}")
     public ResponseEntity<?> addProductToCart(@PathVariable Long productId, @PathVariable Long cartId) {
         Cart cart = cartList.getCartById(cartId);
