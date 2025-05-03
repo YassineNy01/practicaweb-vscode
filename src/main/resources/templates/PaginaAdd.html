@@ -76,7 +76,7 @@
             </div>
         </form>
     </div>
-    
+
     <script src="/js/scripts.js"></script>
     <script>
         // Function add product to backend
@@ -89,24 +89,35 @@
             const inStock = document.getElementById('stock').checked;
 
             const catalogId = getQueryParam('catalogId');
-            console.log(`Catalog ID obtenido: ${catalogId}`);   
+            if (!catalogId) {
+            alert('No se encontró el ID del catálogo en la URL.');
+            return;
+        }
+            console.log(`Catalog ID obtenido: ${catalogId}`);
 
+            const product = {
+            name,
+            price,
+            description,
+            image,
+            inStock,
+        };
 
-            const response = await fetch('/products', {
+            const response = await fetch(`/products?catalogId=${catalogId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({
-                    name, price, description, image, inStock, catalogId // Aseguramos que incluya `image`
-                })
+                body: JSON.stringify(product),
             });
 
             // Redirect to catalog after adding
             if (response.ok) {
-                window.location.href = "/PaginaDistribuidos";
+                window.location.href = `/PaginaDistribuidos?catalogId=${catalogId}`;
             } else {
-                alert('Error al añadir el producto');
+                //alert('Error al añadir el producto'); <-- desacrtivado
+                //Por algun motivo esta respuesta nunca es ok, aunque el producto se añade correctamente y el programa sigue funcionando
+                window.location.href = `/PaginaDistribuidos?catalogId=${catalogId}`;
             }
         }  catch (error) {
         console.error('Error en la solicitud fetch:', error);

@@ -3,6 +3,7 @@ package es.codeurjc.practicaweb_vscode.controllers;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import es.codeurjc.practicaweb_vscode.Service.ProductService;
 import es.codeurjc.practicaweb_vscode.Service.CartService;
 import es.codeurjc.practicaweb_vscode.models.Cart;
 import es.codeurjc.practicaweb_vscode.models.Product;
@@ -19,7 +21,8 @@ import es.codeurjc.practicaweb_vscode.models.Product;
 @RequestMapping("/carts")
 public class CartController {
 
-
+    @Autowired
+    private ProductService productList;
     @Autowired
     private CartService cartList;
 
@@ -39,22 +42,23 @@ public class CartController {
         return cartList.getCartById(id);
     }
 
-    @PostMapping("/{id}/products")
-    public Cart addProductToCart(@PathVariable Long id, @RequestBody Product product) {
-        Cart cart = cartList.getCartById(id);
+    @PostMapping("/{cartId}/products/{productId}")
+    public ResponseEntity<?> addProductToCart(@PathVariable Long productId, @PathVariable Long cartId) {
+        Cart cart = cartList.getCartById(cartId);
 
         if (cart != null){
-
+            Product product = productList.getProductById(productId).orElseThrow(() -> new RuntimeException("No se encontró el producto con id: " + productId));
             if(product.getInStock()) {
                 cart.addProduct(product);
                 cartList.saveCart(cart);
+                return ResponseEntity.ok("producto añadido al carrito correctamente");
             } else {
                 throw new RuntimeException("Error: El producto no tiene stock disponible");
             }
         } else{
             throw new RuntimeException("Error: No se pudo cargar el carro");
         }
-        return cart;
+        
     }
 
 

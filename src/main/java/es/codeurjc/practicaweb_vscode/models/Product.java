@@ -2,6 +2,8 @@ package es.codeurjc.practicaweb_vscode.models;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,6 +14,7 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class Product {
 
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
@@ -21,11 +24,13 @@ public class Product {
     private String description;
     private Boolean inStock;
     private String image;
+
     
     @ManyToOne 
     private Catalog catalog;
 
     @ManyToMany(mappedBy = "products")
+    @JsonIgnore
     private List<Cart> carts;
 
     public Product() {
@@ -100,4 +105,9 @@ public class Product {
     public List<Cart> getCarts() {
         return carts;
     }
+
+    public void setCarts(List<Cart> carts) {
+        this.carts = carts;
+    }
+
 }

@@ -3,6 +3,8 @@ package es.codeurjc.practicaweb_vscode.models;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -24,6 +26,7 @@ public class Cart {
         joinColumns = @JoinColumn(name = "cart_id"),
         inverseJoinColumns = @JoinColumn(name = "product_id")
     )   
+    @JsonManagedReference
     private List<Product> products;
 
     private Double totalPrice;
@@ -63,10 +66,12 @@ public class Cart {
 
 
     public void removeProduct(Product product) {
-        this.products.remove(product);
-        product.getCarts().remove(this);
-        this.totalPrice -= product.getPrice();
-    }
+        if(!this.products.contains(product)){
+                this.products.remove(product);
+                product.getCarts().remove(this);
+                this.totalPrice -= product.getPrice();
+            }         
+        } 
 
 
     public void clearCart() {

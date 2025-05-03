@@ -1,10 +1,12 @@
 package es.codeurjc.practicaweb_vscode.controllers;
 
+import es.codeurjc.practicaweb_vscode.models.Catalog;
 import es.codeurjc.practicaweb_vscode.models.Product;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import es.codeurjc.practicaweb_vscode.Service.CatalogService;
 import es.codeurjc.practicaweb_vscode.Service.ProductService;
 
 import java.util.*;
@@ -15,6 +17,9 @@ public class ProductController {
 
     @Autowired
     private ProductService productService;
+    @Autowired
+    private CatalogService catalogService;
+    
 
     @GetMapping
     public List<Product> getAllProducts() {
@@ -27,7 +32,9 @@ public class ProductController {
     }
 
     @PostMapping
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody Product product, @RequestParam Long catalogId) {
+        Catalog catalog = catalogService.getCatalogById(catalogId);
+        product.setCatalog(catalog);
         return productService.saveProduct(product);
     }
 

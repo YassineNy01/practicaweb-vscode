@@ -163,7 +163,7 @@
                                 </div>
                             </a>
                             <!-- Btn add cart -->
-                            <button class="btn btn-success mb-2" onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.description}', ${product.inStock}, '${product.image}')">Añadir al carrito</button>
+                            <button class="btn btn-success mb-2" onclick="addToCart(${product.id})">Añadir al carrito</button>
                             <!-- BTN delete product-->
                             <button class="btn btn-danger" onclick="deleteProduct(${product.id})">Eliminar</button>
                         </div>
@@ -174,23 +174,15 @@
         }
 
         // FuncTION ADD
-        async function addToCart(cartID, id, name, price, description, inStock, image) {
-            const product = {
-                id,
-                name,
-                price,
-                description,
-                inStock,
-                image
-            };
-
+        async function addToCart(id) {
+            const cartId = getQueryParam('cartId');
+            const productId = id; 
             try {
-                const response = await fetch(`/carts/${cartId}/products`, {
+                const response = await fetch(`/carts/${cartId}/products/${productId}`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                     },
-                    body: JSON.stringify(product),
                 });
 
                 if (response.ok) {
