@@ -1,9 +1,11 @@
 package es.codeurjc.practicaweb_vscode.models;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,9 +31,9 @@ public class Product {
     @ManyToOne 
     private Catalog catalog;
 
-    @ManyToMany(mappedBy = "products")
+    @ManyToMany(mappedBy = "products", cascade = CascadeType.PERSIST)
     @JsonIgnore
-    private List<Cart> carts;
+    private List<Cart> carts = new ArrayList<>();
 
     public Product() {
         // Para que JPA deje de llorar

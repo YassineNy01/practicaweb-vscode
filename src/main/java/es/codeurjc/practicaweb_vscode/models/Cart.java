@@ -25,7 +25,7 @@ public class Cart {
         joinColumns = @JoinColumn(name = "cart_id"),
         inverseJoinColumns = @JoinColumn(name = "product_id")
     )   
-    private List<Product> products;
+    private List<Product> products = new ArrayList<>();
 
     private Double totalPrice;
 
