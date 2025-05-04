@@ -104,6 +104,7 @@ public class CartController {
 
         if (cart != null) {
             cart.clearCart();
+            cartList.saveCart(cart);
             return "Carrito vaciado correctamente";
         }
 

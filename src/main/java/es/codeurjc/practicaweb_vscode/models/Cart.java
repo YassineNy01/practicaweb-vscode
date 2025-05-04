@@ -73,6 +73,10 @@ public class Cart {
 
 
     public void clearCart() {
+
+        for (Product product : products) {
+            product.getCarts().remove(this);
+        }
         this.products.clear();
         this.totalPrice = 0.0;
     }
