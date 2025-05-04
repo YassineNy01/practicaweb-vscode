@@ -127,7 +127,7 @@
                 alert('No se encontró el ID del carrito en la URL.');
                 return;
             }
-            await fetch(`/carts${cartId}/products/${productId}`, { method: 'DELETE' });
+            await fetch(`/carts/${cartId}/products/${productId}`, { method: 'DELETE' });
             loadCart(); // Reload the cart after deleting
         }
 

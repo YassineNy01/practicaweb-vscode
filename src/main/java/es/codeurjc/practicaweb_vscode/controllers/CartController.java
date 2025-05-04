@@ -78,7 +78,7 @@ public class CartController {
 
     @DeleteMapping("/{cartId}/products/{productId}")
     public Cart removeProductFromCart(@PathVariable Long cartId, @PathVariable Long productId) {
-        
+
         Cart cart = cartList.getCartById(cartId);
 
         Product product = cart.getProducts().stream()
@@ -87,8 +87,10 @@ public class CartController {
                 .orElse(null);
 
         if(product == null) {
+            System.out.println("el producto es nulo");
             throw new RuntimeException("Error: No se encontró el producto en el carrito");
         }
+        System.out.println("eliminando producto: " + product.toString() + "del carro: " + cart.toString());
         cart.removeProduct(product);
         cartList.saveCart(cart);
 

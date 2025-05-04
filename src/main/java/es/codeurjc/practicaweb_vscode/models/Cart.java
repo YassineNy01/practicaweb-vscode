@@ -64,7 +64,7 @@ public class Cart {
 
 
     public void removeProduct(Product product) {
-        if(!this.products.contains(product)){
+        if(this.products.contains(product)){
                 this.products.remove(product);
                 product.getCarts().remove(this);
                 recalculateTotal();
