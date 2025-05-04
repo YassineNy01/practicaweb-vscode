@@ -59,7 +59,7 @@ public class Cart {
     public void addProduct(Product product) {
         this.products.add(product);
         product.getCarts().add(this);
-        this.totalPrice += product.getPrice();
+        recalculateTotal();
     }
 
 
@@ -67,7 +67,7 @@ public class Cart {
         if(!this.products.contains(product)){
                 this.products.remove(product);
                 product.getCarts().remove(this);
-                this.totalPrice -= product.getPrice();
+                recalculateTotal();
             }         
         } 
 
@@ -80,5 +80,11 @@ public class Cart {
 
     private void recalculateTotal() {
         this.totalPrice = products.stream().mapToDouble(Product::getPrice).sum();
+    }
+
+
+    @Override
+    public String toString() {
+        return "Cart [id=" + id + ", products=" + products + ", totalPrice=" + totalPrice + "]";
     }
 }

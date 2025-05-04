@@ -68,12 +68,14 @@
     <script>
         async function loadCart() {
             const cartId = getQueryParam('cartId');
+            console.log(`Id del carro actual: ${cartId}`);
             if (!cartId) {
                 alert('No se encontró el ID del carrito en la URL.');
                 return;
             }
 
             try{
+
             const response = await fetch(`/carts/${cartId}`,{
                 method: 'GET',
                 headers: {
@@ -84,6 +86,7 @@
                 console.error('Error al cargar el carrito:', response.statusText);
                 return;
             }
+
             const cart = await response.json();
             renderCartItems(cart.products, cart.totalPrice);
         }
@@ -119,13 +122,19 @@
         }
 
         async function removeFromCart(productId) {
-            await fetch(`/carts/active/products/${productId}`, { method: 'DELETE' });
+            const cartId = getQueryParam('cartId');
+            if (!cartId) {
+                alert('No se encontró el ID del carrito en la URL.');
+                return;
+            }
+            await fetch(`/carts${cartId}/products/${productId}`, { method: 'DELETE' });
             loadCart(); // Reload the cart after deleting
         }
 
         // Empty cart
         document.getElementById('clear-cart-button').addEventListener('click', async () => {
-            await fetch('/carts/active/clear', { method: 'DELETE' });
+            const cartId = getQueryParam('cartId');
+            await fetch(`/carts/${cartId}/clear`, { method: 'DELETE' });
             loadCart(); // Reload the cart
         });
 

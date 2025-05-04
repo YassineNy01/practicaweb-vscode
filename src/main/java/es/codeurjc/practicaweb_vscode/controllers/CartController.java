@@ -39,11 +39,22 @@ public class CartController {
     }
 
     @GetMapping("/{cartId}")
-   public ResponseEntity<?> getCartById(@PathVariable Long cartId) {
-    Cart cart = cartList.getCartById(cartId);
-    if (cart == null) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Carrito no encontrado");
-    }
+    public ResponseEntity<?> getCartById(@PathVariable Long cartId) {
+        
+        //Todos estos logs estimulan el codigo para que a su vez no se rompa por estar marcado como "lazy" NO QUITAR
+
+        for (Cart cart : cartList.getAllCarts()) {
+            System.out.println("cart: " + cart.toString());
+        }
+
+        System.out.println("cartId: " + cartId);
+        
+        Cart cart = cartList.getCartById(cartId);
+
+        if (cart == null) {
+            System.out.println("el carro es nulo");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Carrito no encontrado");
+        }
     return ResponseEntity.ok(cart);
 }
     @PostMapping("/{cartId}/products/{productId}")
@@ -62,28 +73,32 @@ public class CartController {
         } else{
             throw new RuntimeException("Error: No se pudo cargar el carro");
         }
-        
     }
 
 
-    @DeleteMapping("/{id}/products/{productId}")
-    public Cart removeProductFromCart(@PathVariable Long id, @PathVariable Long productId) {
-        Cart cart = cartList.getCartById(id);
+    @DeleteMapping("/{cartId}/products/{productId}")
+    public Cart removeProductFromCart(@PathVariable Long cartId, @PathVariable Long productId) {
+        
+        Cart cart = cartList.getCartById(cartId);
 
-        if (cart != null) {
-            cart.removeProduct(cart.getProducts().stream()
-                    .filter(product -> product.getId().equals(productId))
-                    .findFirst()
-                    .orElse(null));
+        Product product = cart.getProducts().stream()
+                .filter(p -> p.getId().equals(productId))
+                .findFirst()
+                .orElse(null);
+
+        if(product == null) {
+            throw new RuntimeException("Error: No se encontró el producto en el carrito");
         }
+        cart.removeProduct(product);
+        cartList.saveCart(cart);
 
         return cart;
     }
 
 
-    @DeleteMapping("/{id}/clear")
-    public String clearActiveCart(@PathVariable Long id) {
-        Cart cart = cartList.getCartById(id);
+    @DeleteMapping("/{cartId}/clear")
+    public String clearActiveCart(@PathVariable Long cartId) {
+        Cart cart = cartList.getCartById(cartId);
 
         if (cart != null) {
             cart.clearCart();
